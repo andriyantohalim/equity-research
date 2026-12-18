@@ -1,0 +1,2 @@
+# Optional service-only dependency; not installed by managed analytics bootstrap.
+mcp==2.3.0

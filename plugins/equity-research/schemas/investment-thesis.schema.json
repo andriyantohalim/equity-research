@@ -1,0 +1,871 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "horizon": {
+      "const": "12_months"
+    },
+    "material_concerns_resolved": {
+      "type": "boolean"
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "fundamental-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "business-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "technical-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-valuation": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-news-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-sentiment-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-risk-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "macroeconomic-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-dividend-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-competitive-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-financial-health-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-industry-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-capital-allocation-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-economic-profit-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-historical-valuation-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-growth-quality-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-factor-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-bank-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-reit-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-monte-carlo-valuation": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        },
+        "equity-corporate-event-analysis": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "enum": [
+                "pass",
+                "partial",
+                "blocked",
+                "not_material"
+              ]
+            },
+            "summary": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "status",
+            "summary",
+            "source_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "fundamental-analysis",
+        "business-analysis",
+        "technical-analysis",
+        "equity-valuation",
+        "equity-news-analysis",
+        "equity-sentiment-analysis",
+        "equity-risk-analysis",
+        "macroeconomic-analysis"
+      ],
+      "additionalProperties": false
+    },
+    "bullish_considerations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "skill": {
+            "enum": [
+              "fundamental-analysis",
+              "business-analysis",
+              "technical-analysis",
+              "equity-valuation",
+              "equity-news-analysis",
+              "equity-sentiment-analysis",
+              "equity-risk-analysis",
+              "macroeconomic-analysis",
+              "equity-dividend-analysis",
+              "equity-competitive-analysis",
+              "equity-financial-health-analysis",
+              "equity-industry-analysis",
+              "equity-capital-allocation-analysis",
+              "equity-economic-profit-analysis",
+              "equity-historical-valuation-analysis",
+              "equity-growth-quality-analysis",
+              "equity-factor-analysis",
+              "equity-bank-analysis",
+              "equity-reit-analysis",
+              "equity-monte-carlo-valuation"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "text",
+          "skill",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "bearish_considerations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "skill": {
+            "enum": [
+              "fundamental-analysis",
+              "business-analysis",
+              "technical-analysis",
+              "equity-valuation",
+              "equity-news-analysis",
+              "equity-sentiment-analysis",
+              "equity-risk-analysis",
+              "macroeconomic-analysis",
+              "equity-dividend-analysis",
+              "equity-competitive-analysis",
+              "equity-financial-health-analysis",
+              "equity-industry-analysis",
+              "equity-capital-allocation-analysis",
+              "equity-economic-profit-analysis",
+              "equity-historical-valuation-analysis",
+              "equity-growth-quality-analysis",
+              "equity-factor-analysis",
+              "equity-bank-analysis",
+              "equity-reit-analysis",
+              "equity-monte-carlo-valuation"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "text",
+          "skill",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "thesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "counter_thesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "invalidation_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "catalysts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "price_reference": {
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "latest_completed_session_verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "date",
+        "source_ids",
+        "latest_completed_session_verified"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "BLOCKED"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "independent",
+            "self_review"
+          ]
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "mode",
+        "fingerprint",
+        "notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "horizon",
+    "material_concerns_resolved",
+    "coverage",
+    "bullish_considerations",
+    "bearish_considerations",
+    "thesis",
+    "counter_thesis",
+    "confidence_rationale",
+    "invalidation_conditions",
+    "catalysts",
+    "limitations",
+    "price_reference"
+  ],
+  "additionalProperties": false
+}

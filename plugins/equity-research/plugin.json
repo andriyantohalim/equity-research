@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "equity-research",
+  "version": "0.99.19",
+  "description": "Evidence-linked financial analytics, conditional valuation and research reports. General research only; no investment recommendations or trade execution.",
+  "repository": "https://github.com/andriyantohalim/equity-research",
+  "license": "MIT"
+}

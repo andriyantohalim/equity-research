@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scope": "general_research_only",
+  "allow_investment_recommendations": false,
+  "allow_personalized_advice": false,
+  "allow_trade_execution": false,
+  "unknown_intent": "clarify_or_narrow",
+  "semantic_review_required": true
+}

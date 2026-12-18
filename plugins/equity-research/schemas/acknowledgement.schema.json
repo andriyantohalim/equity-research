@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "notice_version",
+    "request_sha256",
+    "user_reply"
+  ],
+  "properties": {
+    "notice_version": {
+      "const": "1.0"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "user_reply": {
+      "const": "I acknowledge the research limitations and agree to research and educational use."
+    }
+  },
+  "additionalProperties": false
+}

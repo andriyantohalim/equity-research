@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "maxItems": 100,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "metric",
+      "period_end",
+      "released_on",
+      "consensus_on",
+      "actual",
+      "consensus",
+      "currency",
+      "basis",
+      "source_ids"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "metric": {
+        "enum": [
+          "eps",
+          "revenue"
+        ]
+      },
+      "period_end": {
+        "type": "string",
+        "format": "date"
+      },
+      "released_on": {
+        "type": "string",
+        "format": "date"
+      },
+      "consensus_on": {
+        "type": "string",
+        "format": "date"
+      },
+      "actual": {
+        "type": "number"
+      },
+      "consensus": {
+        "type": "number"
+      },
+      "currency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "basis": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    }
+  }
+}

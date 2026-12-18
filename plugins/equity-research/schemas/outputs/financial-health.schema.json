@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "status",
+    "altman",
+    "piotroski",
+    "beneish",
+    "earnings_quality"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "assessed",
+        "unavailable"
+      ]
+    },
+    "altman": {
+      "type": "object"
+    },
+    "piotroski": {
+      "type": "object"
+    },
+    "beneish": {
+      "type": "object"
+    },
+    "earnings_quality": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "profiles": {
+    "standard_research": [
+      "fundamentals",
+      "technical",
+      "industry",
+      "competitive",
+      "financial_health",
+      "conditional_valuation",
+      "objective_peer_rankings"
+    ],
+    "advanced_research": [
+      "fundamentals",
+      "technical",
+      "industry",
+      "competitive",
+      "financial_health",
+      "conditional_valuation",
+      "objective_peer_rankings",
+      "balanced_thesis",
+      "scenarios",
+      "monte_carlo"
+    ]
+  },
+  "locked": [
+    "investment_rating",
+    "attractiveness_ranking",
+    "investment_recommendation",
+    "personalized_advice",
+    "trade_execution"
+  ]
+}

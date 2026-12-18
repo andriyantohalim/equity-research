@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Equity research</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>{{ css }}</style></head><body>
+<header><div class="eyebrow">Institutional research / equity</div>
+<h1>Equity research</h1><p class="metadata">{{ issuer }} | {{ label }}</p></header>
+<nav aria-label="Report sections">{% for block in blocks if block.kind == "text" %}<a href="#{{ block.anchor }}">Go to {{ block.title }}</a>{% endfor %}</nav>
+<nav>{% for block in blocks if block.kind == 'image' %}<a href="#{{ block.anchor }}">{{ block.title }}</a>{% endfor %}</nav>
+<div class="kpi-grid">{% for card in cards %}<div class="kpi">{{ card.label }}<strong>{{ card.html|safe }}</strong></div>{% endfor %}</div>
+{% for block in blocks %}
+{% if loop.index0 == front_count %}<details open><summary>Supporting research (expand or collapse)</summary>{% endif %}
+<section id="{{ block.anchor }}"><h2>{{ block.title }}</h2>
+{% if block.kind == "text" %}{% for paragraph in block.value %}<p>{{ paragraph.html|safe }}</p>{% endfor %}
+{% elif block.kind == "table" %}<div class="table-wrap"><table><thead><tr>{% for cell in block.value[0] %}<th scope="col">{{ cell.text }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in block.value[1:] %}<tr>{% for cell in row %}<td{% if cell.numeric %} class="number"{% endif %}>{{ cell.text }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+{% else %}<img alt="{{ block.title }}" src="data:image/png;base64,{{ block.value }}"><p class="caption">{{ block.caption|safe }}</p>{% endif %}
+{% if block.title == 'Market Snapshot' %}{{ price_explorer|default('')|safe }}{% endif %}
+</section>{% endfor %}
+{% if blocks|length > front_count %}</details>{% endif %}
+</body></html>

@@ -1,0 +1,20 @@
+services:
+  equity:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    entrypoint: ["python", "scripts/equity_remote_server.py"]
+    command: ["--host", "${EQUITY_MCP_HOST:?exact host including port}", "--bind", "0.0.0.0", "--port", "8443", "--certificate", "/run/secrets/tls.crt", "--key", "/run/secrets/tls.key", "--registry", "/run/secrets/principals.json", "--signing-key", "/run/secrets/signing.pem"]
+    ports:
+      - "127.0.0.1:8443:8443"
+    volumes:
+      - "${EQUITY_SECRET_DIR:?trusted external secret directory}:/run/secrets:ro"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=1024m,mode=1777
+    mem_limit: 3g
+    cpus: 2
+    pids_limit: 128
+    init: true

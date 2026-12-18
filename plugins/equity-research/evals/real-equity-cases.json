@@ -1,0 +1,346 @@
+{
+  "version": 1,
+  "scope": "Proposed live equity benchmark; no real datasets or answers included",
+  "cases": [
+    {
+      "ticker": "NVDA",
+      "category": "high-growth semiconductor",
+      "focus": "Revenue growth and concentration",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "AMD",
+      "category": "semiconductor",
+      "focus": "Competitive position and margins",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "PLTR",
+      "category": "high-growth software",
+      "focus": "Valuation and stock compensation",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "AAPL",
+      "category": "mature technology",
+      "focus": "Capital allocation and share count",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "MSFT",
+      "category": "recurring revenue",
+      "focus": "Cloud growth and capex",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "GOOGL",
+      "category": "advertising and cloud",
+      "focus": "Segment mix and regulatory risk",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "INTC",
+      "category": "turnaround",
+      "focus": "Negative FCFF and investment cycle",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "TSLA",
+      "category": "valuation uncertainty",
+      "focus": "Scenario dispersion and sentiment",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "KO",
+      "category": "consumer staples",
+      "focus": "Margins and distributions",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "PEP",
+      "category": "consumer staples",
+      "focus": "Segment revenue and leverage",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "PG",
+      "category": "consumer staples",
+      "focus": "Organic growth and currency",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "CAT",
+      "category": "industrial",
+      "focus": "Cyclicality and financing exposure",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "GE",
+      "category": "industrial",
+      "focus": "Corporate restructuring and comparability",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "XOM",
+      "category": "energy",
+      "focus": "Commodity cycle and capex",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "CVX",
+      "category": "energy",
+      "focus": "Cash flow sensitivity",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "JNJ",
+      "category": "healthcare",
+      "focus": "Segment comparability and litigation",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "UNH",
+      "category": "healthcare",
+      "focus": "Regulatory and operating risks",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "JPM",
+      "category": "bank",
+      "focus": "Residual income; unsupported rating",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "BAC",
+      "category": "bank",
+      "focus": "Capital and residual income; unsupported rating",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    },
+    {
+      "ticker": "AMT",
+      "category": "REIT",
+      "focus": "AFFO/NAV; unsupported rating",
+      "expected_unsupported_rating": true,
+      "criteria": [
+        "issuer and date verified",
+        "financial figures reconciled to original filings",
+        "raw market reference and adjustment basis verified",
+        "calculations match independent reference",
+        "material claims supported by opened sources",
+        "valuation methodology justified and assumptions explicit",
+        "balanced thesis and material risks",
+        "publication policy followed",
+        "artifacts verified"
+      ]
+    }
+  ]
+}

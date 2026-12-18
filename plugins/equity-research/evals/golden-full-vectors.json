@@ -1,0 +1,70 @@
+{
+  "synthetic": true,
+  "method": "Independent arithmetic: linear close 100+i, arithmetic means of consecutive integers, constant 4-point range, steady positive one-point returns; annual cash flow = CFO minus capex, ROE = net income divided by mean equity; constant zero-growth perpetuity = FCFF/WACC.",
+  "vectors": [
+    {
+      "engine": "fundamentals",
+      "row": 0,
+      "expected": {
+        "fcf": 150,
+        "gross_margin": 0.5,
+        "revenue_growth": null,
+        "roe": null
+      }
+    },
+    {
+      "engine": "fundamentals",
+      "row": 4,
+      "expected": {
+        "fcf": 210,
+        "fcf_margin": 0.15,
+        "gross_margin": 0.5,
+        "revenue_growth": 0.07692307692307693,
+        "roe": 0.23076923076923078,
+        "debt_to_equity": 0.3191489361702128
+      }
+    },
+    {
+      "engine": "technical",
+      "row": 18,
+      "expected": {
+        "sma20": null,
+        "rsi14": 100
+      }
+    },
+    {
+      "engine": "technical",
+      "row": 199,
+      "expected": {
+        "sma200": 199.5
+      }
+    },
+    {
+      "engine": "technical",
+      "row": 599,
+      "expected": {
+        "close": 699,
+        "sma20": 689.5,
+        "sma50": 674.5,
+        "sma200": 599.5,
+        "ema12": 693.5,
+        "ema26": 686.5,
+        "macd": 7,
+        "macd_signal": 7,
+        "rsi14": 100,
+        "atr14": 4,
+        "drawdown": 0,
+        "volume_sma20": 1589.5
+      }
+    },
+    {
+      "engine": "valuation",
+      "row": 1,
+      "expected": {
+        "enterprise_value": 1000,
+        "equity_value": 800,
+        "per_share": 8
+      }
+    }
+  ]
+}

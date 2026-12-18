@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Equity Research runtime profile manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "plugin",
+    "profiles"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "plugin": {
+      "const": "equity-research"
+    },
+    "profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 16,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provider",
+          "extends",
+          "requirements",
+          "qualification"
+        ],
+        "properties": {
+          "provider": {
+            "enum": [
+              "none",
+              "uv"
+            ]
+          },
+          "extends": {
+            "type": "string",
+            "pattern": "^([a-z][a-z0-9-]{0,63})?$"
+          },
+          "requirements": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "requirements-reporting.txt",
+                "requirements-guardrails.txt",
+                "scripts/requirements-mcp.txt"
+              ]
+            }
+          },
+          "qualification": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "analytics",
+                "exports",
+                "mcp"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Equity research snapshot v1",
+  "type": "object",
+  "required": [
+    "security",
+    "as_of",
+    "sources",
+    "financials",
+    "prices",
+    "price_basis",
+    "schema_version"
+  ],
+  "properties": {
+    "security": {
+      "$ref": "common/security.schema.json"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "price_basis": {
+      "enum": [
+        "raw",
+        "split_adjusted",
+        "total_return_adjusted"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "retrieved_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "published_on": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "financials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "period_end",
+          "available_on",
+          "period_type",
+          "currency",
+          "source_id"
+        ],
+        "properties": {
+          "period_end": {
+            "type": "string",
+            "format": "date"
+          },
+          "available_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "period_type": {
+            "enum": [
+              "annual",
+              "quarter"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supporting_source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "revenue": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "gross_profit": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "operating_income": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "net_income": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cfo": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "capex": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "assets": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "liabilities": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "equity": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "current_assets": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "current_liabilities": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "debt": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cash": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "diluted_shares": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tax_rate": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "eps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "retained_earnings": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "market_cap_at_period_end": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "long_term_debt": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "shares_issued": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "receivables": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ppe_net": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "depreciation": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sga": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "interest_expense": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ebitda": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "gnp_price_index_1968": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "funds_from_operations_ohlson": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "income_continuing_operations": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "current_debt": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "income_taxes_payable": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "depreciation_amortization": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "open",
+          "high",
+          "low",
+          "close",
+          "volume",
+          "source_id"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "open": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "high": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "low": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "close": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "volume": {
+            "type": "number",
+            "minimum": 0
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "valuation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "fcff",
+          "wacc",
+          "growth",
+          "cash",
+          "debt",
+          "shares",
+          "assumption_note",
+          "source_ids"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fcff": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          },
+          "wacc": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "growth": {
+            "type": "number",
+            "exclusiveMinimum": -1
+          },
+          "cash": {
+            "type": "number",
+            "minimum": 0
+          },
+          "debt": {
+            "type": "number",
+            "minimum": 0
+          },
+          "shares": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "other_equity_adjustments": {
+            "type": "number"
+          },
+          "assumption_note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "claims"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "text",
+                "kind",
+                "source_ids"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "kind": {
+                  "enum": [
+                    "fact",
+                    "assumption",
+                    "estimate",
+                    "opinion"
+                  ]
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "section_id": {
+            "enum": [
+              "company",
+              "fundamental",
+              "financial_health",
+              "business",
+              "industry",
+              "technical",
+              "dividend",
+              "valuation",
+              "news",
+              "sentiment",
+              "macro",
+              "risk",
+              "competitive",
+              "advanced_capital_allocation",
+              "advanced_economic_profit",
+              "advanced_valuation_history",
+              "advanced_growth_quality",
+              "advanced_factor_analysis",
+              "advanced_bank",
+              "advanced_reit",
+              "advanced_monte_carlo",
+              "corporate_events"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "investment_thesis": {
+      "$ref": "investment-thesis.schema.json"
+    },
+    "market_valuation": {
+      "type": "object",
+      "required": [
+        "currency",
+        "price_date",
+        "balance_date",
+        "available_on",
+        "earnings_period_end",
+        "latest_completed_session_verified",
+        "shares_outstanding",
+        "cash",
+        "debt",
+        "preferred_equity",
+        "noncontrolling_interest",
+        "other_nonoperating_assets",
+        "earnings_basis",
+        "source_ids",
+        "basis_note"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "price_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "balance_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "available_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "earnings_period_end": {
+          "type": "string",
+          "format": "date"
+        },
+        "latest_completed_session_verified": {
+          "const": true
+        },
+        "shares_outstanding": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cash": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "debt": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "preferred_equity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "noncontrolling_interest": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "other_nonoperating_assets": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "revenue": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "ebitda": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "net_income": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "book_equity": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "free_cash_flow": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "eps": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "earnings_basis": {
+          "enum": [
+            "FY",
+            "TTM"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "basis_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "relative_valuation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "method",
+          "multiple",
+          "source_ids",
+          "benchmark_note",
+          "benchmark_date",
+          "earnings_basis"
+        ],
+        "properties": {
+          "method": {
+            "enum": [
+              "pe",
+              "ev_ebitda",
+              "ev_sales",
+              "pb",
+              "p_fcf"
+            ]
+          },
+          "multiple": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "source_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "benchmark_note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "benchmark_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "earnings_basis": {
+            "enum": [
+              "FY",
+              "TTM"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "executive_summary": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "kind",
+          "source_ids"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "fact",
+              "assumption",
+              "estimate",
+              "opinion"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dividend_analysis": {
+      "type": "object",
+      "properties": {
+        "available_on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "share_basis": {
+          "const": "split_adjusted_to_as_of"
+        },
+        "sector_basis": {
+          "enum": [
+            "operating_company",
+            "bank",
+            "insurer",
+            "reit",
+            "other"
+          ]
+        },
+        "coverage_status": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        },
+        "coverage_start": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "coverage_end": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "basis_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "available_on": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "source_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "ex_date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "payment_date": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "regular",
+                  "special"
+                ]
+              },
+              "dps": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "available_on",
+              "source_ids",
+              "ex_date",
+              "kind",
+              "dps"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 5000
+        },
+        "capital": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "available_on": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "source_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "period_start": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "period_end": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "period_type": {
+                "enum": [
+                  "annual",
+                  "ttm"
+                ]
+              },
+              "basis_note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "common_dividends_paid": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "common_net_income": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cfo": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "capex": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "repurchases": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "issuance": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "distributable_income": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "regulatory_capital_ratio": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "available_on",
+              "source_ids",
+              "period_start",
+              "period_end",
+              "period_type",
+              "basis_note"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        },
+        "forward": {
+          "type": "object",
+          "properties": {
+            "available_on": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "source_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "annual_regular_dps": {
+              "type": "number",
+              "minimum": 0
+            },
+            "method": {
+              "enum": [
+                "announced_annual",
+                "annualized_latest_regular"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "available_on",
+            "source_ids",
+            "annual_regular_dps",
+            "method",
+            "basis_note"
+          ],
+          "additionalProperties": false
+        },
+        "current_shares": {
+          "type": "object",
+          "properties": {
+            "available_on": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "source_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "shares": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "date": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            }
+          },
+          "required": [
+            "available_on",
+            "source_ids",
+            "shares",
+            "date"
+          ],
+          "additionalProperties": false
+        },
+        "stress": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "available_on": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "source_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "name": {
+                "enum": [
+                  "bull",
+                  "base",
+                  "bear",
+                  "severe_bear"
+                ]
+              },
+              "fcf": {
+                "type": "number"
+              },
+              "common_dividends": {
+                "type": "number",
+                "minimum": 0
+              },
+              "basis_note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "available_on",
+              "source_ids",
+              "name",
+              "fcf",
+              "common_dividends",
+              "basis_note"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4
+        },
+        "ddm": {
+          "type": "object",
+          "properties": {
+            "available_on": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "source_ids": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "method": {
+              "enum": [
+                "gordon",
+                "multi_stage"
+              ]
+            },
+            "cost_of_equity": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "terminal_growth": {
+              "type": "number",
+              "exclusiveMinimum": -1
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "next_dps": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "forecast_dps": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 30,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "required": [
+            "available_on",
+            "source_ids",
+            "method",
+            "cost_of_equity",
+            "terminal_growth",
+            "basis_note"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "properties": {
+                "method": {
+                  "const": "gordon"
+                }
+              },
+              "required": [
+                "next_dps"
+              ],
+              "not": {
+                "required": [
+                  "forecast_dps"
+                ]
+              }
+            },
+            {
+              "properties": {
+                "method": {
+                  "const": "multi_stage"
+                }
+              },
+              "required": [
+                "forecast_dps"
+              ],
+              "not": {
+                "required": [
+                  "next_dps"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "available_on",
+        "source_ids",
+        "currency",
+        "share_basis",
+        "sector_basis",
+        "coverage_status",
+        "coverage_start",
+        "coverage_end",
+        "basis_note",
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "competitive_analysis": {
+      "type": "object",
+      "properties": {
+        "market": {
+          "type": "string",
+          "minLength": 1
+        },
+        "peers": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "properties": {
+              "ticker": {
+                "type": "string",
+                "minLength": 1
+              },
+              "exchange": {
+                "type": "string",
+                "minLength": 1
+              },
+              "issuer": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relationship": {
+                "enum": [
+                  "direct",
+                  "indirect",
+                  "emerging",
+                  "substitute",
+                  "supplier",
+                  "customer",
+                  "valuation"
+                ]
+              },
+              "purposes": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "strategic",
+                    "financial",
+                    "valuation"
+                  ]
+                }
+              },
+              "source_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "ticker",
+              "exchange",
+              "issuer",
+              "reason",
+              "relationship",
+              "purposes",
+              "source_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "observations": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "ticker": {
+                "type": "string",
+                "minLength": 1
+              },
+              "exchange": {
+                "type": "string",
+                "minLength": 1
+              },
+              "metric": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "currency": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "period_end": {
+                "type": "string",
+                "format": "date"
+              },
+              "available_on": {
+                "type": "string",
+                "format": "date"
+              },
+              "value": {
+                "type": "number"
+              },
+              "source_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "session_note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "ticker",
+              "exchange",
+              "metric",
+              "basis",
+              "currency",
+              "scope",
+              "period_end",
+              "available_on",
+              "value",
+              "source_ids"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "strategy": {
+          "type": "object",
+          "properties": {
+            "moat_conclusion": {
+              "enum": [
+                "wide",
+                "narrow",
+                "none_identified",
+                "insufficient_evidence"
+              ]
+            },
+            "moat": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "dimension": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "assessment": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "counterevidence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "trajectory": {
+                    "enum": [
+                      "strengthening",
+                      "stable",
+                      "deteriorating",
+                      "unknown"
+                    ]
+                  },
+                  "confidence": {
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low",
+                      "unknown"
+                    ]
+                  },
+                  "indicator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "dimension",
+                  "assessment",
+                  "evidence",
+                  "counterevidence",
+                  "trajectory",
+                  "confidence",
+                  "indicator",
+                  "source_ids"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "forces": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "dimension": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "assessment": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "counterevidence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "trajectory": {
+                    "enum": [
+                      "strengthening",
+                      "stable",
+                      "deteriorating",
+                      "unknown"
+                    ]
+                  },
+                  "confidence": {
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low",
+                      "unknown"
+                    ]
+                  },
+                  "indicator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "dimension",
+                  "assessment",
+                  "evidence",
+                  "counterevidence",
+                  "trajectory",
+                  "confidence",
+                  "indicator",
+                  "source_ids"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "swot": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "dimension": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "assessment": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "counterevidence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "trajectory": {
+                    "enum": [
+                      "strengthening",
+                      "stable",
+                      "deteriorating",
+                      "unknown"
+                    ]
+                  },
+                  "confidence": {
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low",
+                      "unknown"
+                    ]
+                  },
+                  "indicator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "dimension",
+                  "assessment",
+                  "evidence",
+                  "counterevidence",
+                  "trajectory",
+                  "confidence",
+                  "indicator",
+                  "source_ids"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "moat_conclusion"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "market",
+        "peers",
+        "observations"
+      ],
+      "additionalProperties": false
+    },
+    "financial_health": {
+      "type": "object",
+      "properties": {
+        "sector": {
+          "enum": [
+            "public_manufacturing",
+            "nonmanufacturing_operating",
+            "financial",
+            "reit",
+            "other"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "available_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "basis_note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "annual": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "properties": {
+              "period_start": {
+                "type": "string",
+                "format": "date"
+              },
+              "period_end": {
+                "type": "string",
+                "format": "date"
+              },
+              "available_on": {
+                "type": "string",
+                "format": "date"
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "market_equity_date": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "equity_offering": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "assets": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "liabilities": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "equity": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "current_assets": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "current_liabilities": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "retained_earnings": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ebit": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "revenue": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "market_equity": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "income_continuing": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "cfo": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "long_term_debt": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "gross_profit": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "receivables": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "net_ppe": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "depreciation": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "sga": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "period_start",
+              "period_end",
+              "available_on",
+              "source_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "sector",
+        "currency",
+        "available_on",
+        "basis_note",
+        "source_ids",
+        "annual"
+      ],
+      "additionalProperties": false
+    },
+    "advanced_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capital_allocation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "sector": {
+              "enum": [
+                "operating"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "FY"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "available_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "period_start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "capex": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "acquisitions": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "dividends": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "repurchases": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "issuance": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "debt_issued": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "debt_repaid": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "research_expense": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "revenue": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "cfo": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  }
+                },
+                "required": [
+                  "date",
+                  "available_on",
+                  "source_ids",
+                  "period_start"
+                ]
+              }
+            }
+          },
+          "required": [
+            "currency",
+            "sector",
+            "basis",
+            "basis_note",
+            "available_on",
+            "source_ids",
+            "rows"
+          ]
+        },
+        "economic_profit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "sector": {
+              "enum": [
+                "operating"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "FY"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "available_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "period_start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "operating_income": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "invested_capital": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "tax_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "wacc": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "date",
+                  "available_on",
+                  "source_ids",
+                  "period_start"
+                ]
+              }
+            }
+          },
+          "required": [
+            "currency",
+            "sector",
+            "basis",
+            "basis_note",
+            "available_on",
+            "source_ids",
+            "rows"
+          ]
+        },
+        "valuation_history": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "sector": {
+              "enum": [
+                "operating",
+                "bank",
+                "reit"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "FY",
+                "TTM"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 1200,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "available_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "market_cap": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "revenue": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "enterprise_value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "earnings": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "ebitda": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "book_equity": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "fcf": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "affo": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "nav_equity": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "tangible_book": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  }
+                },
+                "required": [
+                  "date",
+                  "available_on",
+                  "source_ids"
+                ]
+              }
+            }
+          },
+          "required": [
+            "currency",
+            "sector",
+            "basis",
+            "basis_note",
+            "available_on",
+            "source_ids",
+            "rows"
+          ]
+        },
+        "growth_quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "sector": {
+              "enum": [
+                "operating"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "FY"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "available_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "period_start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "revenue": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "capex": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "diluted_shares": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "eps": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "net_income": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "operating_income": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "cfo": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "gross_profit": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "organic_growth": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "fx_effect": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "ma_effect": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "other_effect": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  }
+                },
+                "required": [
+                  "date",
+                  "available_on",
+                  "source_ids",
+                  "period_start"
+                ]
+              }
+            }
+          },
+          "required": [
+            "currency",
+            "sector",
+            "basis",
+            "basis_note",
+            "available_on",
+            "source_ids",
+            "rows"
+          ]
+        },
+        "factor_analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "sector": {
+              "enum": [
+                "operating"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "same_date_cohort"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 250,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "available_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "volatility": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "earnings_yield": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "roic": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "revenue_growth": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "momentum_12_1": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "net_debt_ebitda": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "ticker": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 128
+                  },
+                  "exchange": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                },
+                "required": [
+                  "date",
+                  "available_on",
+                  "source_ids",
+                  "ticker",
+                  "exchange"
+                ]
+              }
+            }
+          },
+          "required": [
+            "currency",
+            "sector",
+            "basis",
+            "basis_note",
+            "available_on",
+            "source_ids",
+            "rows"
+          ]
+        },
+        "bank": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "sector": {
+              "enum": [
+                "bank"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "FY"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "available_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "period_start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "average_earning_assets": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "average_tangible_common_equity": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "average_assets": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "noninterest_expense": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "loans": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "nonperforming_loans": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "allowance": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "average_loans": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "cet1_capital": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "risk_weighted_assets": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "deposits": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "market_cap": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "tangible_common_equity": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "liquid_assets": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "net_30d_outflows": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "nsfr": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "net_chargeoffs": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "net_interest_income": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "noninterest_income": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "net_income_common": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "net_income": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "cet1_required": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "date",
+                  "available_on",
+                  "source_ids",
+                  "period_start"
+                ]
+              }
+            }
+          },
+          "required": [
+            "currency",
+            "sector",
+            "basis",
+            "basis_note",
+            "available_on",
+            "source_ids",
+            "rows"
+          ]
+        },
+        "reit": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "sector": {
+              "enum": [
+                "reit"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "FY"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 40,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "available_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "period_start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "real_estate_da": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "impairment_adjustments": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "maintenance_capex": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "distributions": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "units": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "debt": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "cash": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "gross_asset_value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "interest_expense": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "market_cap": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "nav_equity": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "weighted_average_lease_years": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1e+100
+                  },
+                  "net_income": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "property_sale_gain": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "ffo_other_adjustments": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "affo_adjustments": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "reported_affo": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "same_store_noi": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "ebitda_re": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "occupancy": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "date",
+                  "available_on",
+                  "source_ids",
+                  "period_start"
+                ]
+              }
+            }
+          },
+          "required": [
+            "currency",
+            "sector",
+            "basis",
+            "basis_note",
+            "available_on",
+            "source_ids",
+            "rows"
+          ]
+        },
+        "monte_carlo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "sector": {
+              "enum": [
+                "operating"
+              ]
+            },
+            "basis": {
+              "enum": [
+                "base_fcff_sensitivity"
+              ]
+            },
+            "basis_note": {
+              "type": "string",
+              "minLength": 1
+            },
+            "available_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 1,
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "available_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "wacc_low": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "wacc_mode": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "wacc_high": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "growth_low": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "growth_mode": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "growth_high": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "scale_low": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "scale_mode": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "scale_high": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": -1e+100,
+                    "maximum": 1e+100
+                  },
+                  "draws": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "seed": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "date",
+                  "available_on",
+                  "source_ids",
+                  "wacc_low",
+                  "wacc_mode",
+                  "wacc_high",
+                  "growth_low",
+                  "growth_mode",
+                  "growth_high",
+                  "scale_low",
+                  "scale_mode",
+                  "scale_high",
+                  "draws",
+                  "seed"
+                ]
+              }
+            }
+          },
+          "required": [
+            "currency",
+            "sector",
+            "basis",
+            "basis_note",
+            "available_on",
+            "source_ids",
+            "rows"
+          ]
+        }
+      }
+    },
+    "schema_version": {
+      "const": 2
+    },
+    "provider_metadata": {
+      "type": "object"
+    },
+    "extensions": {
+      "type": "object"
+    },
+    "data_availability": {
+      "$ref": "common/data-availability.schema.json"
+    },
+    "events": {
+      "$ref": "inputs/events.schema.json"
+    },
+    "macro_observations": {
+      "$ref": "inputs/macro-observations.schema.json"
+    },
+    "corporate_events": {
+      "$ref": "inputs/corporate-events.schema.json"
+    },
+    "earnings_consensus": {
+      "$ref": "inputs/earnings-consensus.schema.json"
+    },
+    "business_segments": {
+      "$ref": "inputs/business-segments.schema.json"
+    },
+    "benchmark_prices": {
+      "$ref": "inputs/benchmark-prices.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

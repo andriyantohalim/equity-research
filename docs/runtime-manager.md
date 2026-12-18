@@ -1,0 +1,3 @@
+# Shared Runtime Manager (M157–M161)
+
+See [runtime-manager development documentation](../runtime-manager/README.md). The Go CLI is independent of host and Python. Runtime provisioning is an explicit human-controlled, plan-bound operation. The existing Python bootstrap and research-only policy remain unchanged. No generated host marketplace manifest references this native executable yet; integration, signed distribution, independently reviewed locks, missing-uv bootstrap acquisition and clean-machine acceptance are separate gates. No plugin version bump is made for this repository-only native development component.

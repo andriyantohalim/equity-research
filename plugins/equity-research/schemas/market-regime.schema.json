@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "as_of",
+    "benchmark",
+    "indicator",
+    "frequency",
+    "transform",
+    "unit",
+    "pairs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "benchmark": {
+      "type": "string",
+      "minLength": 1
+    },
+    "indicator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frequency": {
+      "enum": [
+        "daily",
+        "weekly",
+        "monthly",
+        "quarterly",
+        "event"
+      ]
+    },
+    "transform": {
+      "enum": [
+        "change",
+        "percent_change",
+        "surprise"
+      ]
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start",
+          "end",
+          "available_at",
+          "x",
+          "return",
+          "macro_source",
+          "market_source"
+        ],
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "available_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "x": {
+            "type": "number"
+          },
+          "return": {
+            "type": "number"
+          },
+          "macro_source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "market_source": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        }
+      }
+    }
+  }
+}

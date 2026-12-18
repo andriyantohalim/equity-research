@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "distress",
+    "earnings_quality",
+    "scorecard",
+    "trends",
+    "risk_reward"
+  ],
+  "properties": {
+    "distress": {
+      "type": "object"
+    },
+    "earnings_quality": {
+      "type": "object"
+    },
+    "scorecard": {
+      "type": "object"
+    },
+    "trends": {
+      "type": "object"
+    },
+    "risk_reward": {
+      "type": "object"
+    }
+  }
+}

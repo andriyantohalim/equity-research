@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "period_end": {
+        "type": "string",
+        "format": "date"
+      },
+      "source_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "revenue_growth": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "gross_margin": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "operating_margin": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "net_margin": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "fcf": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "fcf_margin": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "current_ratio": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "debt_to_equity": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "roe": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "roic_approx": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "dilution": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "period_end",
+      "source_id",
+      "revenue_growth",
+      "gross_margin",
+      "operating_margin",
+      "net_margin",
+      "fcf",
+      "fcf_margin",
+      "current_ratio",
+      "debt_to_equity",
+      "roe",
+      "roic_approx",
+      "dilution"
+    ],
+    "additionalProperties": false
+  }
+}

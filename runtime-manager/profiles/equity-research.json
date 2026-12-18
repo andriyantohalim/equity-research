@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "plugin": "equity-research",
+  "profiles": {
+    "factual": {
+      "provider": "none",
+      "extends": "",
+      "requirements": [],
+      "qualification": []
+    },
+    "research": {
+      "provider": "uv",
+      "extends": "",
+      "requirements": [
+        "requirements-reporting.txt",
+        "requirements-guardrails.txt"
+      ],
+      "qualification": [
+        "analytics",
+        "exports"
+      ]
+    },
+    "local-mcp": {
+      "provider": "uv",
+      "extends": "research",
+      "requirements": [
+        "scripts/requirements-mcp.txt"
+      ],
+      "qualification": [
+        "mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Equity Research</title>
+  <desc>A financial data chart inside a research lens, on a deep navy background.</desc>
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="#17354B"/>
+  <path d="M322 322 389 389" fill="none" stroke="#F1F6F8" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="227" cy="227" r="134" fill="#17354B" stroke="#F1F6F8" stroke-width="26"/>
+  <path d="M154 278V178" fill="none" stroke="#8BA5B4" stroke-width="9" stroke-linecap="round"/>
+  <path d="M154 278H300" fill="none" stroke="#8BA5B4" stroke-width="9" stroke-linecap="round"/>
+  <path d="M174 244 211 205 245 232 291 178" fill="none" stroke="#65C3B4" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="291" cy="178" r="10" fill="#F1F6F8"/>
+</svg>

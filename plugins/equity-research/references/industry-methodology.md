@@ -1,0 +1,7 @@
+# Company-specific industry methodology
+
+The goal is issuer research, not a standalone industry report. Begin with reporting segments and material exposures; identify the actual economic market (product, geography, customer and value chain). Use primary filings, trade associations, official statistics, regulators and dated independently corroborated research. Record source IDs, release date, period, scope and basis. Distinguish facts, estimates, assumptions and opinions. Avoid unsupported market shares and inaccessible proprietary data.
+
+Cover only relevant items: industry overview, historical growth and dated 3–5 year outlook, demand drivers, headwinds, cycle if applicable, supply/demand/capacity/pricing, technology and regulation. Cyclicality is not lifecycle; do not infer a cycle stage without evidence. Distinguish unit demand from nominal sales and capacity from actual production. Where multiple segments matter, explain their exposures without aggregating incompatible markets.
+
+Translate findings to specific forecast drivers (revenue volume/price/mix, margins, capex, working capital) and risk/catalysts. Include contrary evidence, time horizon and limitations; industry growth does not automatically equal issuer growth. Leave peer ranking/moat to competitive analysis, business model to business analysis and broad economy to macroeconomic analysis. No new rating or automated forecasts. Missing data must remain unavailable.

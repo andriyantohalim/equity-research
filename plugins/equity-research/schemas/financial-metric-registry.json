@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "metrics": {
+    "revenue_growth": {
+      "formula": "(revenue - prior revenue) / prior revenue",
+      "unit": "decimal",
+      "inputs": [
+        "revenue",
+        "prior.revenue"
+      ]
+    },
+    "gross_margin": {
+      "formula": "gross_profit / revenue",
+      "unit": "decimal",
+      "inputs": [
+        "gross_profit",
+        "revenue"
+      ]
+    },
+    "operating_margin": {
+      "formula": "operating_income / revenue",
+      "unit": "decimal",
+      "inputs": [
+        "operating_income",
+        "revenue"
+      ]
+    },
+    "net_margin": {
+      "formula": "net_income / revenue",
+      "unit": "decimal",
+      "inputs": [
+        "net_income",
+        "revenue"
+      ]
+    },
+    "fcf": {
+      "formula": "cfo - capex",
+      "unit": "currency",
+      "inputs": [
+        "cfo",
+        "capex"
+      ]
+    },
+    "fcf_margin": {
+      "formula": "(cfo - capex) / revenue",
+      "unit": "decimal",
+      "inputs": [
+        "cfo",
+        "capex",
+        "revenue"
+      ]
+    },
+    "current_ratio": {
+      "formula": "current_assets / current_liabilities",
+      "unit": "ratio",
+      "inputs": [
+        "current_assets",
+        "current_liabilities"
+      ]
+    },
+    "debt_to_equity": {
+      "formula": "debt / equity",
+      "unit": "ratio",
+      "inputs": [
+        "debt",
+        "equity"
+      ]
+    },
+    "roe": {
+      "formula": "net_income / average equity",
+      "unit": "decimal",
+      "inputs": [
+        "net_income",
+        "equity",
+        "prior.equity"
+      ]
+    },
+    "roic_approx": {
+      "formula": "EBIT*(1-tax)/average invested capital",
+      "unit": "decimal",
+      "inputs": [
+        "operating_income",
+        "tax_rate",
+        "debt",
+        "equity",
+        "cash",
+        "prior.debt",
+        "prior.equity",
+        "prior.cash"
+      ]
+    },
+    "dilution": {
+      "formula": "(diluted_shares - prior diluted_shares)/prior diluted_shares",
+      "unit": "decimal",
+      "inputs": [
+        "diluted_shares",
+        "prior.diluted_shares"
+      ]
+    }
+  }
+}

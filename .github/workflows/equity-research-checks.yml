@@ -1,0 +1,157 @@
+name: Equity research checks
+
+# Private-repository minutes are billed. If the account cannot start hosted jobs
+# (annotation: "The job was not started because recent account payments have
+# failed or your spending limit needs to be increased"), fix GitHub Billing or
+# register a trusted self-hosted runner and set the repository variable
+# CI_RUNNER=self-hosted. See docs/github-actions.md. Never point CI_RUNNER at a
+# machine that executes untrusted fork code.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      linux:
+        description: Run the full matrix on GitHub-hosted Linux (uses hosted minutes)
+        type: boolean
+        default: false
+      release_coverage:
+        description: Enforce expanded production coverage targets (85/95/90)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || (github.event_name == 'workflow_dispatch' && inputs.linux) && 'ubuntu-latest' || vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          clean: true
+
+      # No action-level pip cache: the workspace step below moves pip's cache
+      # into the disposable RUNNER_TEMP directory (XDG_CACHE_HOME) and deletes it
+      # afterwards, so ~/.cache/pip is never populated. Its post-job save step
+      # then fails the hosted job. See docs/github-actions.md.
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        if: runner.environment != 'self-hosted'
+        with:
+          python-version: ${{ matrix.python }}
+
+      # The macOS setup-python installer writes a system package with sudo,
+      # which a service runner cannot do. Self-hosted runners therefore use
+      # their preinstalled python3.11 / python3.12 (see docs/github-actions.md).
+      - name: Locate Python ${{ matrix.python }} (self-hosted)
+        if: runner.environment == 'self-hosted'
+        run: |
+          if ! bin="$(command -v "python${{ matrix.python }}")"; then
+            echo "python${{ matrix.python }} is not on PATH; install it on the runner and add its directory to the runner .env PATH" >&2
+            exit 1
+          fi
+          "$bin" --version
+          echo "PYTHON=$bin" >> "$GITHUB_ENV"
+
+      # A disposable virtual environment keeps hosted and self-hosted runners
+      # alike out of externally managed system Python installations.
+      - name: Create virtual environment
+        run: |
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/equity-ci.XXXXXX")"
+          echo "CI_WORK=$work" >> "$GITHUB_ENV"
+          "${PYTHON:-python}" -m venv "$work/venv"
+          echo "$work/venv/bin" >> "$GITHUB_PATH"
+          mkdir -p "$work/mplconfig" "$work/cache"
+          echo "MPLCONFIGDIR=$work/mplconfig" >> "$GITHUB_ENV"
+          echo "XDG_CACHE_HOME=$work/cache" >> "$GITHUB_ENV"
+          echo "MPLBACKEND=Agg" >> "$GITHUB_ENV"
+          echo "PYTHONNOUSERSITE=1" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=" >> "$GITHUB_ENV"
+          echo "EQUITY_RESEARCH_REVIEW_PUBLIC_KEY=" >> "$GITHUB_ENV"
+
+      - name: Structural package checks
+        run: python scripts/validate.py
+
+      - name: Install runtime requirements
+        run: |
+          lock="plugins/equity-research/constraints/ci-${{ matrix.python }}.txt"
+          python -m pip install -c "$lock" -r plugins/equity-research/requirements-reporting.txt -r plugins/equity-research/requirements-guardrails.txt -r plugins/equity-research/requirements-testing.txt
+          python -m pip check
+          python plugins/equity-research/scripts/dependency_lock.py --constraints "$lock"
+
+      - name: Dependency vulnerability audit (explicit online opt-in)
+        if: github.event_name == 'workflow_dispatch' && vars.CI_AUDIT == 'true'
+        run: |
+          audit_dir="$(mktemp -d "$RUNNER_TEMP/equity-audit.XXXXXX")"
+          trap 'rm -rf "$audit_dir"' EXIT
+          python -m venv "$audit_dir/venv"
+          "$audit_dir/venv/bin/python" -m pip install pip-audit==2.9.0
+          lock="plugins/equity-research/constraints/runtime-${{ matrix.python }}.txt"
+          set +e
+          "$audit_dir/venv/bin/python" -m pip_audit --requirement "$lock" --no-deps --disable-pip --format json --output "$CI_WORK/pip-audit.json"
+          audit_status=$?
+          set -e
+          python scripts/dependency_evidence.py --constraints "$lock" --audit "$CI_WORK/pip-audit.json" --out "$CI_WORK/dependency-audit-evidence.json"
+          test "$audit_status" = 0
+
+      - name: Install pinned coverage tooling
+        run: python -m pip install coverage==7.10.7
+
+      - name: Canonical offline qualification
+        env:
+          MPLBACKEND: Agg
+        run: python scripts/local_regression.py --out "$CI_WORK/qualification"
+
+      - name: Install optional MCP service SDK and verify dependency compatibility
+        run: |
+          lock="plugins/equity-research/constraints/ci-${{ matrix.python }}.txt"
+          python -m pip install -c "$lock" -r plugins/equity-research/scripts/requirements-mcp.txt
+          python -m pip check
+          python plugins/equity-research/scripts/dependency_lock.py --constraints "$lock"
+          python -c "import importlib.metadata as m; assert m.version('mcp') == '2.3.0'"
+
+      - name: Actual MCP stdio protocol end-to-end
+        run: python -m unittest discover -s plugins/equity-research/integration -p test_mcp_stdio_e2e.py -v
+
+      - name: Actual authenticated MCP HTTP application end-to-end
+        run: python -m unittest discover -s plugins/equity-research/integration -p test_mcp_http_e2e.py -v
+
+      - name: Production coverage gate (explicit opt-in)
+        if: github.event_name == 'workflow_dispatch' && inputs.release_coverage
+        run: python plugins/equity-research/scripts/coverage_gate.py --coverage "$CI_WORK/qualification/coverage.json" --release
+
+      - name: Collect qualification evidence
+        if: always() && env.CI_WORK != ''
+        run: python scripts/ci_evidence.py --work "$CI_WORK/qualification" --out "$CI_WORK/ci-evidence.json"
+
+      - name: Retain bounded synthetic evidence
+        if: always() && env.CI_WORK != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: qualification-${{ matrix.python }}
+          path: ${{ env.CI_WORK }}/ci-evidence.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Cleanup job-local workspace
+        if: always()
+        shell: bash
+        run: |
+          case "${CI_WORK:-}" in
+            "$RUNNER_TEMP"/equity-ci.*) rm -rf -- "$CI_WORK" ;;
+            '') ;; # setup did not reach workspace creation
+            *) echo 'Unexpected workspace path; refusing cleanup' >&2; exit 1 ;;
+          esac

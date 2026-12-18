@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "issuer",
+    "ticker",
+    "exchange",
+    "currency"
+  ],
+  "properties": {
+    "issuer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ticker": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exchange": {
+      "type": "string",
+      "minLength": 1
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "cik": {
+      "type": "string",
+      "minLength": 1
+    },
+    "share_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "analytics_profile": {
+      "enum": [
+        "public_manufacturing",
+        "private_manufacturing",
+        "nonmanufacturing",
+        "financial",
+        "fund",
+        "unknown"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

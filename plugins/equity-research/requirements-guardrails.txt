@@ -1,0 +1,7 @@
+pandas-market-calendars>=4.4,<6
+cryptography>=50,<52
+jsonschema[format]>=4.23,<5
+referencing>=0.35,<1
+
+# IANA timezone data is not supplied by all Windows installations.
+tzdata>=2025.1,<2027

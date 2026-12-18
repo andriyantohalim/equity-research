@@ -1,0 +1,7 @@
+# US macro data contract
+
+Use FRED / ALFRED, Fed, BLS, BEA, DOL, EIA, Census and authorized market/consensus sources. Prefer original releases for exact availability and values. FRED series registry in scripts/macro_data.py specifies supported frequency and units. PMI, Brent, policy guidance, dot plots, GDP growth, retail sales and other evidence may also be sourced as narrative; never substitute an index level for a growth rate.
+
+Use authorized host tools or a user-supplied export; no automatic live feed, key, scraping or paid entitlement is assumed. Preserve each historical vintage with exact known available_at timestamp, observation period, source URL and value. ALFRED date-only vintage is not an intraday release timestamp; use verified timestamps or a conservative end-of-day availability, disclose resolution. Never label revised history as original data. Do not infer consensus from actuals. Omit unavailable rows and disclose coverage. FRED: https://fred.stlouisfed.org/ ; ALFRED: https://alfred.stlouisfed.org/.
+
+Normalize into macro-data.schema.json (standalone sidecar, not a rating input). CSV header: series,period,available_at,value,unit,source. Example command: python scripts/macro_data.py --input authorized.csv --as-of 2025-01-31T23:59:59-05:00 --out macro.json. JSON inputs use the same CLI without --as-of. Validation is structural only; verify sources separately. Keep source-linked factual claims in the canonical research snapshot before independent review.

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "status",
+    "market",
+    "relative"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "unavailable",
+        "partial",
+        "computed"
+      ]
+    },
+    "market": {
+      "type": "object"
+    },
+    "relative": {
+      "type": "array"
+    }
+  }
+}

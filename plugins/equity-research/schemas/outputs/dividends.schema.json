@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "status",
+    "history",
+    "capital",
+    "stress",
+    "ddm"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "unavailable",
+        "partial",
+        "complete_ttm"
+      ]
+    },
+    "history": {
+      "type": "array"
+    },
+    "capital": {
+      "type": "array"
+    },
+    "stress": {
+      "type": "array"
+    },
+    "ddm": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

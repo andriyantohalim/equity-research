@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "as_of",
+    "security",
+    "synthetic",
+    "rating",
+    "publication_status",
+    "sections",
+    "valuation",
+    "market_valuation",
+    "dividend_analysis",
+    "financial_health",
+    "quantitative",
+    "competitive_analysis",
+    "advanced_analysis",
+    "issues",
+    "quality",
+    "guardrails",
+    "policy_sha256",
+    "disclaimer"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "security": {
+      "$ref": "common/security.schema.json"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "rating": {
+      "enum": [
+        "BUY",
+        "HOLD",
+        "SELL",
+        "NO_RATING"
+      ]
+    },
+    "publication_status": {
+      "enum": [
+        "reviewed rating",
+        "partial / no rating",
+        "research only / no rating"
+      ]
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "paragraphs"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "paragraphs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "valuation": {
+      "$ref": "outputs/valuation.schema.json"
+    },
+    "market_valuation": {
+      "$ref": "outputs/valuation-metrics.schema.json"
+    },
+    "dividend_analysis": {
+      "$ref": "outputs/dividends.schema.json"
+    },
+    "financial_health": {
+      "$ref": "outputs/financial-health.schema.json"
+    },
+    "quantitative": {
+      "$ref": "outputs/quantitative.schema.json"
+    },
+    "competitive_analysis": {
+      "$ref": "outputs/competitive.schema.json"
+    },
+    "advanced_analysis": {
+      "$ref": "outputs/advanced-analysis.schema.json"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "quality": {
+      "type": "object"
+    },
+    "guardrails": {
+      "type": "array"
+    },
+    "policy_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reader_profile": {
+      "enum": [
+        "brief",
+        "standard"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

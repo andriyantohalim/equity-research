@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill_id",
+    "status",
+    "input_sha256",
+    "security",
+    "as_of",
+    "synthetic",
+    "price_basis",
+    "data",
+    "warnings",
+    "errors"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "skill_id": {
+      "enum": [
+        "fundamentals",
+        "technical",
+        "valuation",
+        "valuation-metrics",
+        "dividends",
+        "financial-health",
+        "quantitative",
+        "competitive",
+        "advanced-analysis"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "partial",
+        "unavailable"
+      ]
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "security": {
+      "$ref": "security.schema.json"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "price_basis": {
+      "enum": [
+        "raw",
+        "split_adjusted",
+        "total_return_adjusted"
+      ]
+    },
+    "data": {},
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "errors": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "validation": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "fundamentals"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "../outputs/fundamentals.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "technical"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "../outputs/technical.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "valuation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "../outputs/valuation.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "valuation-metrics"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "../outputs/valuation-metrics.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "dividends"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "../outputs/dividends.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "financial-health"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "../outputs/financial-health.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "quantitative"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "../outputs/quantitative.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "competitive"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "../outputs/competitive.schema.json"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "skill_id": {
+            "const": "advanced-analysis"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "$ref": "../outputs/advanced-analysis.schema.json"
+          }
+        }
+      }
+    }
+  ]
+}

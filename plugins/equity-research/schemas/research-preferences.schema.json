@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "profile",
+    "features",
+    "scope"
+  ],
+  "properties": {
+    "profile": {
+      "enum": [
+        "standard_research",
+        "advanced_research"
+      ]
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "fundamentals",
+          "technical",
+          "industry",
+          "competitive",
+          "financial_health",
+          "conditional_valuation",
+          "objective_peer_rankings",
+          "balanced_thesis",
+          "scenarios",
+          "monte_carlo"
+        ]
+      }
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "standard_research"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "features": {
+            "items": {
+              "enum": [
+                "fundamentals",
+                "technical",
+                "industry",
+                "competitive",
+                "financial_health",
+                "conditional_valuation",
+                "objective_peer_rankings"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

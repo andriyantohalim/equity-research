@@ -1,0 +1,3 @@
+# Package path convention
+
+Resolve the actual installed directory containing plugin.json, skills/ and scripts/. A reference written as ../../references/name.md is relative to the selected skill directory, not the process working directory. A reference written as references/name.md or policies/name.json is relative to the package root. Do not assume the repository root is the package root. Run commands with an absolute script path or change to the package root first; resolve inputs and outputs explicitly. Do not write into immutable marketplace caches. When the host cannot read the installed files or execute Python, report the limitation and follow the research-only safe fallback. Never invent a path or a tool result.

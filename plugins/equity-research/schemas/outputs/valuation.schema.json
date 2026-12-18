@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "pv_fcff": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "terminal_value": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "pv_terminal_value": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "enterprise_value": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "equity_value": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "per_share": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "terminal_value_share": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "implied_terminal_growth": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "forecast": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "year": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "fcff": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "discount_factor": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "pv_fcff": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "year",
+            "fcff",
+            "discount_factor",
+            "pv_fcff"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "sensitivity": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "wacc": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "growth": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "per_share": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "wacc",
+            "growth",
+            "per_share"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "assumption_note": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "name",
+      "pv_fcff",
+      "terminal_value",
+      "pv_terminal_value",
+      "enterprise_value",
+      "equity_value",
+      "per_share",
+      "terminal_value_share",
+      "implied_terminal_growth",
+      "forecast",
+      "sensitivity",
+      "assumption_note",
+      "source_ids"
+    ],
+    "additionalProperties": false
+  }
+}

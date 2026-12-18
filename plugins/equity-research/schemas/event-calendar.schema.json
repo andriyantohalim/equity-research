@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "as_of",
+    "events"
+  ],
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "scope",
+          "kind",
+          "status",
+          "scheduled_at",
+          "known_at",
+          "source",
+          "subject"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "known_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "released_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "consensus_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scheduled_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "actual_source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "consensus_source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "actual": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "consensus": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "prior": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "scope": {
+            "enum": [
+              "economic",
+              "equity"
+            ]
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "tentative",
+              "estimated",
+              "postponed",
+              "completed",
+              "cancelled"
+            ]
+          },
+          "scheduled_date": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

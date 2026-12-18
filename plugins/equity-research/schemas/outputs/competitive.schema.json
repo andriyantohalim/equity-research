@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "status",
+    "groups",
+    "peers"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "available",
+        "partial",
+        "unavailable"
+      ]
+    },
+    "groups": {
+      "type": "array"
+    },
+    "peers": {
+      "type": "array"
+    }
+  }
+}

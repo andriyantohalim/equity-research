@@ -1,0 +1,46 @@
+{
+  "synthetic": true,
+  "method": "Hand-derived arithmetic, not a production-generated expectation or real issuer",
+  "cases": [
+    {
+      "id": "fcf-1",
+      "input": {
+        "financials": [
+          {
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "revenue": 200,
+            "cfo": 50,
+            "capex": 15,
+            "net_income": 20
+          }
+        ]
+      },
+      "expected": {
+        "fcf": 35,
+        "fcf_margin": 0.175,
+        "net_margin": 0.1
+      }
+    },
+    {
+      "id": "fcf-2",
+      "input": {
+        "financials": [
+          {
+            "period_type": "annual",
+            "period_end": "2024-12-31",
+            "revenue": 80,
+            "cfo": 10,
+            "capex": 15,
+            "net_income": -4
+          }
+        ]
+      },
+      "expected": {
+        "fcf": -5,
+        "fcf_margin": -0.0625,
+        "net_margin": -0.05
+      }
+    }
+  ]
+}

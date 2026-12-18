@@ -1,0 +1,23 @@
+{
+  "name": "equity-research",
+  "version": "0.99.19",
+  "description": "Evidence-linked financial analytics, conditional valuation and research reports. General research only; no investment recommendations or trade execution.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Equity Research",
+    "shortDescription": "Evidence-linked equity research",
+    "longDescription": "Evidence-linked financial analytics, conditional valuation and research reports. General research only; no investment recommendations or trade execution.",
+    "developerName": "Andriyanto Halim",
+    "category": "Productivity",
+    "capabilities": [
+      "Financial analytics",
+      "Conditional valuation",
+      "Research reports"
+    ],
+    "brandColor": "#17354B",
+    "brandColorDark": "#65C3B4",
+    "logo": "./assets/icon-512.png",
+    "composerIcon": "./assets/icon-128.png"
+  },
+  "onboardingSkill": "./skills/equity-research-setup/SKILL.md"
+}

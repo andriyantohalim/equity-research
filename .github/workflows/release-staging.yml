@@ -1,0 +1,36 @@
+name: Private release staging (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact full main commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == true
+    environment: release-staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify exact reviewed main revision
+        env:
+          REQUESTED_REVISION: ${{ inputs.revision }}
+        run: |
+          python -c 'import os,re,subprocess; r=os.environ["REQUESTED_REVISION"]; assert re.fullmatch("[0-9a-f]{40}",r); assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()==r; assert subprocess.check_output(["git","rev-parse","origin/main"],text=True).strip()==r'
+      - run: python scripts/validate.py
+      - run: python scripts/reproduce_package.py --out "$RUNNER_TEMP/staging"
+      - name: Prepare unreviewed checklist
+        run: python scripts/release_gate.py prepare --receipt "$RUNNER_TEMP/staging/package-receipt.json" --out "$RUNNER_TEMP/staging/release-record.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: private-staging-candidate
+          path: ${{ runner.temp }}/staging
+          retention-days: 7
+          if-no-files-found: error

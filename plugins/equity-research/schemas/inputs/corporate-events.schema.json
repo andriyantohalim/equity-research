@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "blocked"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "available_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "available_at"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "acquisition",
+              "merger",
+              "divestiture",
+              "restructuring",
+              "layoffs",
+              "leadership",
+              "expansion",
+              "closure",
+              "contract",
+              "financing",
+              "regulatory",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "announced",
+              "approved",
+              "completed",
+              "cancelled",
+              "disputed",
+              "rumor"
+            ]
+          },
+          "materiality": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unknown"
+            ]
+          },
+          "available_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "announced_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "observations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "basis": {
+                  "enum": [
+                    "reported",
+                    "management_estimate",
+                    "scenario"
+                  ]
+                },
+                "source_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "available_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "value",
+                "basis",
+                "source_ids",
+                "available_at"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "^[a-z][a-z0-9_]{0,79}$"
+            }
+          },
+          "already_reflected": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "case_id",
+          "kind",
+          "title",
+          "status",
+          "materiality",
+          "available_at",
+          "announced_at",
+          "source_ids",
+          "observations",
+          "already_reflected"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "market_study": {
+      "type": "object",
+      "properties": {
+        "benchmark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "price_basis": {
+          "enum": [
+            "split_adjusted",
+            "total_return_adjusted"
+          ]
+        },
+        "calendar_source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "close_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "stock_close": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "benchmark_close": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "volume": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "close_at",
+              "stock_close",
+              "benchmark_close",
+              "volume",
+              "source_ids"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "benchmark",
+        "price_basis",
+        "calendar_source_ids",
+        "sessions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "as_of",
+    "issuer",
+    "currency",
+    "coverage",
+    "sources",
+    "events"
+  ],
+  "additionalProperties": false
+}

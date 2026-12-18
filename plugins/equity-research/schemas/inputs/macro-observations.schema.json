@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "indicator",
+      "geography",
+      "period_end",
+      "available_on",
+      "value",
+      "unit",
+      "kind",
+      "source_ids"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "indicator": {
+        "type": "string",
+        "minLength": 1
+      },
+      "geography": {
+        "type": "string",
+        "minLength": 1
+      },
+      "period_end": {
+        "type": "string",
+        "format": "date"
+      },
+      "available_on": {
+        "type": "string",
+        "format": "date"
+      },
+      "value": {
+        "type": "number"
+      },
+      "unit": {
+        "enum": [
+          "decimal",
+          "index",
+          "currency",
+          "count",
+          "price",
+          "basis_points",
+          "percentage_points"
+        ]
+      },
+      "kind": {
+        "enum": [
+          "actual",
+          "forecast",
+          "estimate"
+        ]
+      },
+      "source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "additionalProperties": false
+  }
+}

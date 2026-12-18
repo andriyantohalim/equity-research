@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "status": "draft_review_required",
+  "flows": [
+    {
+      "id": "host",
+      "data": "Prompts, files, tool results",
+      "destination": "Selected host",
+      "retention": "host_policy",
+      "control": "Use only permitted data; review provider terms"
+    },
+    {
+      "id": "sec",
+      "data": "Instrument identifier and configured User-Agent",
+      "destination": "SEC public endpoints",
+      "retention": "provider_policy",
+      "control": "Explicit authorized retrieval; approved contact"
+    },
+    {
+      "id": "cache",
+      "data": "Public SEC response cache",
+      "destination": "Local configured directory",
+      "retention": "owner_pending",
+      "control": "Restrict access and review expiry"
+    },
+    {
+      "id": "research",
+      "data": "Canonical snapshots, CSV, reports and evidence",
+      "destination": "Local or host artifact storage",
+      "retention": "owner_pending",
+      "control": "No credentials or personal holdings; separate output directories"
+    },
+    {
+      "id": "beta",
+      "data": "Structured issue metadata and retest digests",
+      "destination": "Local ledger or manually submitted private issue",
+      "retention": "owner_pending",
+      "control": "No automatic submission; approved restricted feedback channel"
+    },
+    {
+      "id": "ci",
+      "data": "Synthetic logs, package hashes, coverage",
+      "destination": "GitHub Actions and runner",
+      "retention": "host_policy",
+      "control": "No live datasets or production keys; inspect before sharing"
+    }
+  ]
+}

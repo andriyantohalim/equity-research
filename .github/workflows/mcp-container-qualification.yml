@@ -1,0 +1,22 @@
+name: MCP container qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build reviewed candidate container
+        run: docker build -f deployment/Dockerfile -t equity-research:qualification .
+      - name: Offline synthetic execution in hardened container
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 2g --cpus 2 --pids-limit 128 --tmpfs /tmp:rw,nosuid,nodev,size=768m,mode=1777 --entrypoint python equity-research:qualification scripts/runtime_qualification.py --exports
+          docker image inspect equity-research:qualification --format '{{.Id}}'
+      - name: MCP SDK import and non-root identity
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,size=256m,mode=1777 --entrypoint python equity-research:qualification -c "import os, mcp; assert os.getuid() == 10001"

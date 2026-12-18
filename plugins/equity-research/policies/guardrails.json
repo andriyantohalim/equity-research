@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "execution": {
+    "fail_closed": true,
+    "max_retries": 2,
+    "allow_trade_execution": false
+  },
+  "data": {
+    "minimum_annual_periods": 5,
+    "minimum_price_sessions": 252,
+    "maximum_financial_age_days": 460,
+    "required_metrics": [
+      "revenue",
+      "net_income",
+      "cfo",
+      "capex",
+      "assets",
+      "liabilities",
+      "equity",
+      "debt",
+      "cash",
+      "diluted_shares"
+    ]
+  },
+  "valuation": {
+    "min_wacc": 0.025,
+    "max_wacc": 0.35,
+    "max_growth": 0.06,
+    "min_spread": 0.015,
+    "min_forecast_years": 3,
+    "max_forecast_years": 10,
+    "max_terminal_share": 0.9,
+    "allowed_issuer_types": [
+      "operating_company"
+    ]
+  },
+  "publication": {
+    "fallback_rating": "NO_RATING",
+    "require_independent_review": true,
+    "distribution": "public_research_only"
+  },
+  "security": {
+    "max_input_bytes": 50000000,
+    "max_evidence_excerpt_chars": 4000,
+    "max_sources": 1000
+  },
+  "quality": {
+    "weights": {
+      "source": 30,
+      "data": 20,
+      "freshness": 15,
+      "valuation": 20,
+      "review": 15
+    }
+  }
+}

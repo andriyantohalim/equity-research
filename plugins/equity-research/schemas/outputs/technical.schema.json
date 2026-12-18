@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "date": {
+        "type": "string",
+        "format": "date"
+      },
+      "source_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "close": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "volume": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "sma20": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "sma50": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "sma200": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "ema12": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "ema26": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "macd": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "macd_signal": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "macd_hist": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "rsi14": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "atr14": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "volume_sma20": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "daily_return": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "volatility20_annualized": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "drawdown": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "date",
+      "source_id",
+      "close",
+      "volume",
+      "sma20",
+      "sma50",
+      "sma200",
+      "ema12",
+      "ema26",
+      "macd",
+      "macd_signal",
+      "macd_hist",
+      "rsi14",
+      "atr14",
+      "volume_sma20",
+      "daily_return",
+      "volatility20_annualized",
+      "drawdown"
+    ],
+    "additionalProperties": false
+  }
+}

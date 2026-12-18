@@ -1,0 +1,14 @@
+{
+  "name": "equity-research",
+  "owner": {
+    "name": "andriyantohalim"
+  },
+  "plugins": [
+    {
+      "name": "equity-research",
+      "description": "Evidence-linked financial analytics, conditional valuation and research reports. General research only; no investment recommendations or trade execution.",
+      "version": "0.99.19",
+      "source": "./plugins/equity-research"
+    }
+  ]
+}

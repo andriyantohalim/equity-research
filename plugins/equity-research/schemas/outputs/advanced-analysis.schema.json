@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "capital_allocation",
+    "economic_profit",
+    "valuation_history",
+    "growth_quality",
+    "factor_analysis",
+    "bank",
+    "reit",
+    "monte_carlo"
+  ],
+  "properties": {
+    "capital_allocation": {
+      "type": "object"
+    },
+    "economic_profit": {
+      "type": "object"
+    },
+    "valuation_history": {
+      "type": "object"
+    },
+    "growth_quality": {
+      "type": "object"
+    },
+    "factor_analysis": {
+      "type": "object"
+    },
+    "bank": {
+      "type": "object"
+    },
+    "reit": {
+      "type": "object"
+    },
+    "monte_carlo": {
+      "type": "object"
+    }
+  }
+}

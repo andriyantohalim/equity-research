@@ -1,0 +1,5 @@
+# M181 — private distribution signing candidate
+
+Build native launchers for the intended target from an exact reviewed commit and create the existing desktop_candidate.py package with exact source archive and launcher SHA-256. The new signed_candidate.py signs the entire generated file inventory and source revision using an externally managed Ed25519 key; verify with a separately trusted public key fingerprint. Do not put a private key in a package, repository, log, or CI artifact. A signature authenticates only the bytes under the selected key; the signer must independently check the source build and platform before signing. No signing key or production signature is generated in CI; tests use ephemeral fixture keys.
+
+This detached signature is not macOS Developer ID signing/notarization or Windows Authenticode. Native executable signing, real platform installs, reviewed platform locks bundled in the private package, reproducibility, SBOM and external release review remain required. No binary has been released or submitted to either marketplace. Do not conflate the signature with financial accuracy, host acceptance or permission to publish.

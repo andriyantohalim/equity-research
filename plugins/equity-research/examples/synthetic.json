@@ -1,0 +1,1910 @@
+{
+  "security": {
+    "issuer": "Synthetic Example Corporation",
+    "ticker": "DEMO",
+    "exchange": "SYNTHETIC",
+    "currency": "USD"
+  },
+  "as_of": "2026-01-05",
+  "synthetic": true,
+  "sources": [
+    {
+      "id": "fixture",
+      "url": "https://example.com/synthetic-equity-fixture",
+      "retrieved_at": "2026-01-05T00:00:00Z",
+      "published_on": "2026-01-05"
+    }
+  ],
+  "financials": [
+    {
+      "period_end": "2020-12-31",
+      "available_on": "2021-02-15",
+      "period_type": "annual",
+      "currency": "USD",
+      "source_id": "fixture",
+      "revenue": 1000,
+      "gross_profit": 500,
+      "operating_income": 200,
+      "net_income": 150,
+      "cfo": 180,
+      "capex": 50,
+      "assets": 1200,
+      "liabilities": 500,
+      "equity": 700,
+      "current_assets": 400,
+      "current_liabilities": 200,
+      "debt": 300,
+      "cash": 100,
+      "diluted_shares": 100,
+      "tax_rate": 0.25,
+      "eps": 1.5
+    },
+    {
+      "period_end": "2021-12-31",
+      "available_on": "2022-02-15",
+      "period_type": "annual",
+      "currency": "USD",
+      "source_id": "fixture",
+      "revenue": 1100,
+      "gross_profit": 550,
+      "operating_income": 220,
+      "net_income": 165,
+      "cfo": 200,
+      "capex": 55,
+      "assets": 1300,
+      "liabilities": 540,
+      "equity": 760,
+      "current_assets": 430,
+      "current_liabilities": 220,
+      "debt": 300,
+      "cash": 100,
+      "diluted_shares": 100,
+      "tax_rate": 0.25,
+      "eps": 1.65
+    },
+    {
+      "period_end": "2022-12-31",
+      "available_on": "2023-02-15",
+      "period_type": "annual",
+      "currency": "USD",
+      "source_id": "fixture",
+      "revenue": 1200,
+      "gross_profit": 600,
+      "operating_income": 240,
+      "net_income": 180,
+      "cfo": 220,
+      "capex": 60,
+      "assets": 1400,
+      "liabilities": 580,
+      "equity": 820,
+      "current_assets": 460,
+      "current_liabilities": 240,
+      "debt": 300,
+      "cash": 100,
+      "diluted_shares": 100,
+      "tax_rate": 0.25,
+      "eps": 1.8
+    },
+    {
+      "period_end": "2023-12-31",
+      "available_on": "2024-02-15",
+      "period_type": "annual",
+      "currency": "USD",
+      "source_id": "fixture",
+      "revenue": 1300,
+      "gross_profit": 650,
+      "operating_income": 260,
+      "net_income": 195,
+      "cfo": 240,
+      "capex": 65,
+      "assets": 1500,
+      "liabilities": 620,
+      "equity": 880,
+      "current_assets": 490,
+      "current_liabilities": 260,
+      "debt": 300,
+      "cash": 100,
+      "diluted_shares": 100,
+      "tax_rate": 0.25,
+      "eps": 1.95
+    },
+    {
+      "period_end": "2024-12-31",
+      "available_on": "2025-02-15",
+      "period_type": "annual",
+      "currency": "USD",
+      "source_id": "fixture",
+      "revenue": 1400,
+      "gross_profit": 700,
+      "operating_income": 280,
+      "net_income": 210,
+      "cfo": 260,
+      "capex": 70,
+      "assets": 1600,
+      "liabilities": 660,
+      "equity": 940,
+      "current_assets": 520,
+      "current_liabilities": 280,
+      "debt": 300,
+      "cash": 100,
+      "diluted_shares": 100,
+      "tax_rate": 0.25,
+      "eps": 2.1
+    }
+  ],
+  "prices": [
+    {
+      "date": "2025-01-01",
+      "open": 20,
+      "high": 21,
+      "low": 19.5,
+      "close": 20.2,
+      "volume": 1000,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-02",
+      "open": 20.04,
+      "high": 21.04,
+      "low": 19.54,
+      "close": 20.24,
+      "volume": 1001,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-03",
+      "open": 20.08,
+      "high": 21.08,
+      "low": 19.58,
+      "close": 20.279999999999998,
+      "volume": 1002,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-06",
+      "open": 20.12,
+      "high": 21.12,
+      "low": 19.62,
+      "close": 20.32,
+      "volume": 1003,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-07",
+      "open": 20.16,
+      "high": 21.16,
+      "low": 19.66,
+      "close": 20.36,
+      "volume": 1004,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-08",
+      "open": 20.2,
+      "high": 21.2,
+      "low": 19.7,
+      "close": 20.4,
+      "volume": 1005,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-09",
+      "open": 20.24,
+      "high": 21.24,
+      "low": 19.74,
+      "close": 20.439999999999998,
+      "volume": 1006,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-10",
+      "open": 20.28,
+      "high": 21.28,
+      "low": 19.78,
+      "close": 20.48,
+      "volume": 1007,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-13",
+      "open": 20.32,
+      "high": 21.32,
+      "low": 19.82,
+      "close": 20.52,
+      "volume": 1008,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-14",
+      "open": 20.36,
+      "high": 21.36,
+      "low": 19.86,
+      "close": 20.56,
+      "volume": 1009,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-15",
+      "open": 20.4,
+      "high": 21.4,
+      "low": 19.9,
+      "close": 20.599999999999998,
+      "volume": 1010,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-16",
+      "open": 20.44,
+      "high": 21.44,
+      "low": 19.94,
+      "close": 20.64,
+      "volume": 1011,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-17",
+      "open": 20.48,
+      "high": 21.48,
+      "low": 19.98,
+      "close": 20.68,
+      "volume": 1012,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-20",
+      "open": 20.52,
+      "high": 21.52,
+      "low": 20.02,
+      "close": 20.72,
+      "volume": 1013,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-21",
+      "open": 20.56,
+      "high": 21.56,
+      "low": 20.06,
+      "close": 20.759999999999998,
+      "volume": 1014,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-22",
+      "open": 20.6,
+      "high": 21.6,
+      "low": 20.1,
+      "close": 20.8,
+      "volume": 1015,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-23",
+      "open": 20.64,
+      "high": 21.64,
+      "low": 20.14,
+      "close": 20.84,
+      "volume": 1016,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-24",
+      "open": 20.68,
+      "high": 21.68,
+      "low": 20.18,
+      "close": 20.88,
+      "volume": 1017,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-27",
+      "open": 20.72,
+      "high": 21.72,
+      "low": 20.22,
+      "close": 20.919999999999998,
+      "volume": 1018,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-28",
+      "open": 20.76,
+      "high": 21.76,
+      "low": 20.26,
+      "close": 20.96,
+      "volume": 1019,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-29",
+      "open": 20.8,
+      "high": 21.8,
+      "low": 20.3,
+      "close": 21,
+      "volume": 1020,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-30",
+      "open": 20.84,
+      "high": 21.84,
+      "low": 20.34,
+      "close": 21.04,
+      "volume": 1021,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-01-31",
+      "open": 20.88,
+      "high": 21.88,
+      "low": 20.38,
+      "close": 21.08,
+      "volume": 1022,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-03",
+      "open": 20.92,
+      "high": 21.92,
+      "low": 20.42,
+      "close": 21.12,
+      "volume": 1023,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-04",
+      "open": 20.96,
+      "high": 21.96,
+      "low": 20.46,
+      "close": 21.16,
+      "volume": 1024,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-05",
+      "open": 21,
+      "high": 22,
+      "low": 20.5,
+      "close": 21.2,
+      "volume": 1025,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-06",
+      "open": 21.04,
+      "high": 22.04,
+      "low": 20.54,
+      "close": 21.24,
+      "volume": 1026,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-07",
+      "open": 21.08,
+      "high": 22.08,
+      "low": 20.58,
+      "close": 21.279999999999998,
+      "volume": 1027,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-10",
+      "open": 21.12,
+      "high": 22.12,
+      "low": 20.62,
+      "close": 21.32,
+      "volume": 1028,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-11",
+      "open": 21.16,
+      "high": 22.16,
+      "low": 20.66,
+      "close": 21.36,
+      "volume": 1029,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-12",
+      "open": 21.2,
+      "high": 22.2,
+      "low": 20.7,
+      "close": 21.4,
+      "volume": 1030,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-13",
+      "open": 21.24,
+      "high": 22.24,
+      "low": 20.74,
+      "close": 21.439999999999998,
+      "volume": 1031,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-14",
+      "open": 21.28,
+      "high": 22.28,
+      "low": 20.78,
+      "close": 21.48,
+      "volume": 1032,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-17",
+      "open": 21.32,
+      "high": 22.32,
+      "low": 20.82,
+      "close": 21.52,
+      "volume": 1033,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-18",
+      "open": 21.36,
+      "high": 22.36,
+      "low": 20.86,
+      "close": 21.56,
+      "volume": 1034,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-19",
+      "open": 21.4,
+      "high": 22.4,
+      "low": 20.9,
+      "close": 21.599999999999998,
+      "volume": 1035,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-20",
+      "open": 21.44,
+      "high": 22.44,
+      "low": 20.94,
+      "close": 21.64,
+      "volume": 1036,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-21",
+      "open": 21.48,
+      "high": 22.48,
+      "low": 20.98,
+      "close": 21.68,
+      "volume": 1037,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-24",
+      "open": 21.52,
+      "high": 22.52,
+      "low": 21.02,
+      "close": 21.72,
+      "volume": 1038,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-25",
+      "open": 21.56,
+      "high": 22.56,
+      "low": 21.06,
+      "close": 21.759999999999998,
+      "volume": 1039,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-26",
+      "open": 21.6,
+      "high": 22.6,
+      "low": 21.1,
+      "close": 21.8,
+      "volume": 1040,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-27",
+      "open": 21.64,
+      "high": 22.64,
+      "low": 21.14,
+      "close": 21.84,
+      "volume": 1041,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-02-28",
+      "open": 21.68,
+      "high": 22.68,
+      "low": 21.18,
+      "close": 21.88,
+      "volume": 1042,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-03",
+      "open": 21.72,
+      "high": 22.72,
+      "low": 21.22,
+      "close": 21.919999999999998,
+      "volume": 1043,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-04",
+      "open": 21.76,
+      "high": 22.76,
+      "low": 21.26,
+      "close": 21.96,
+      "volume": 1044,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-05",
+      "open": 21.8,
+      "high": 22.8,
+      "low": 21.3,
+      "close": 22,
+      "volume": 1045,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-06",
+      "open": 21.84,
+      "high": 22.84,
+      "low": 21.34,
+      "close": 22.04,
+      "volume": 1046,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-07",
+      "open": 21.88,
+      "high": 22.88,
+      "low": 21.38,
+      "close": 22.08,
+      "volume": 1047,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-10",
+      "open": 21.92,
+      "high": 22.92,
+      "low": 21.42,
+      "close": 22.12,
+      "volume": 1048,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-11",
+      "open": 21.96,
+      "high": 22.96,
+      "low": 21.46,
+      "close": 22.16,
+      "volume": 1049,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-12",
+      "open": 22,
+      "high": 23,
+      "low": 21.5,
+      "close": 22.2,
+      "volume": 1050,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-13",
+      "open": 22.04,
+      "high": 23.04,
+      "low": 21.54,
+      "close": 22.24,
+      "volume": 1051,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-14",
+      "open": 22.08,
+      "high": 23.08,
+      "low": 21.58,
+      "close": 22.279999999999998,
+      "volume": 1052,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-17",
+      "open": 22.12,
+      "high": 23.12,
+      "low": 21.62,
+      "close": 22.32,
+      "volume": 1053,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-18",
+      "open": 22.16,
+      "high": 23.16,
+      "low": 21.66,
+      "close": 22.36,
+      "volume": 1054,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-19",
+      "open": 22.2,
+      "high": 23.2,
+      "low": 21.7,
+      "close": 22.4,
+      "volume": 1055,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-20",
+      "open": 22.240000000000002,
+      "high": 23.240000000000002,
+      "low": 21.740000000000002,
+      "close": 22.44,
+      "volume": 1056,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-21",
+      "open": 22.28,
+      "high": 23.28,
+      "low": 21.78,
+      "close": 22.48,
+      "volume": 1057,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-24",
+      "open": 22.32,
+      "high": 23.32,
+      "low": 21.82,
+      "close": 22.52,
+      "volume": 1058,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-25",
+      "open": 22.36,
+      "high": 23.36,
+      "low": 21.86,
+      "close": 22.56,
+      "volume": 1059,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-26",
+      "open": 22.4,
+      "high": 23.4,
+      "low": 21.9,
+      "close": 22.599999999999998,
+      "volume": 1060,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-27",
+      "open": 22.44,
+      "high": 23.44,
+      "low": 21.94,
+      "close": 22.64,
+      "volume": 1061,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-28",
+      "open": 22.48,
+      "high": 23.48,
+      "low": 21.98,
+      "close": 22.68,
+      "volume": 1062,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-03-31",
+      "open": 22.52,
+      "high": 23.52,
+      "low": 22.02,
+      "close": 22.72,
+      "volume": 1063,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-01",
+      "open": 22.56,
+      "high": 23.56,
+      "low": 22.06,
+      "close": 22.759999999999998,
+      "volume": 1064,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-02",
+      "open": 22.6,
+      "high": 23.6,
+      "low": 22.1,
+      "close": 22.8,
+      "volume": 1065,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-03",
+      "open": 22.64,
+      "high": 23.64,
+      "low": 22.14,
+      "close": 22.84,
+      "volume": 1066,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-04",
+      "open": 22.68,
+      "high": 23.68,
+      "low": 22.18,
+      "close": 22.88,
+      "volume": 1067,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-07",
+      "open": 22.72,
+      "high": 23.72,
+      "low": 22.22,
+      "close": 22.919999999999998,
+      "volume": 1068,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-08",
+      "open": 22.76,
+      "high": 23.76,
+      "low": 22.26,
+      "close": 22.96,
+      "volume": 1069,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-09",
+      "open": 22.8,
+      "high": 23.8,
+      "low": 22.3,
+      "close": 23,
+      "volume": 1070,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-10",
+      "open": 22.84,
+      "high": 23.84,
+      "low": 22.34,
+      "close": 23.04,
+      "volume": 1071,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-11",
+      "open": 22.88,
+      "high": 23.88,
+      "low": 22.38,
+      "close": 23.08,
+      "volume": 1072,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-14",
+      "open": 22.92,
+      "high": 23.92,
+      "low": 22.42,
+      "close": 23.12,
+      "volume": 1073,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-15",
+      "open": 22.96,
+      "high": 23.96,
+      "low": 22.46,
+      "close": 23.16,
+      "volume": 1074,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-16",
+      "open": 23,
+      "high": 24,
+      "low": 22.5,
+      "close": 23.2,
+      "volume": 1075,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-17",
+      "open": 23.04,
+      "high": 24.04,
+      "low": 22.54,
+      "close": 23.24,
+      "volume": 1076,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-18",
+      "open": 23.08,
+      "high": 24.08,
+      "low": 22.58,
+      "close": 23.279999999999998,
+      "volume": 1077,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-21",
+      "open": 23.12,
+      "high": 24.12,
+      "low": 22.62,
+      "close": 23.32,
+      "volume": 1078,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-22",
+      "open": 23.16,
+      "high": 24.16,
+      "low": 22.66,
+      "close": 23.36,
+      "volume": 1079,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-23",
+      "open": 23.2,
+      "high": 24.2,
+      "low": 22.7,
+      "close": 23.4,
+      "volume": 1080,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-24",
+      "open": 23.240000000000002,
+      "high": 24.240000000000002,
+      "low": 22.740000000000002,
+      "close": 23.44,
+      "volume": 1081,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-25",
+      "open": 23.28,
+      "high": 24.28,
+      "low": 22.78,
+      "close": 23.48,
+      "volume": 1082,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-28",
+      "open": 23.32,
+      "high": 24.32,
+      "low": 22.82,
+      "close": 23.52,
+      "volume": 1083,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-29",
+      "open": 23.36,
+      "high": 24.36,
+      "low": 22.86,
+      "close": 23.56,
+      "volume": 1084,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-04-30",
+      "open": 23.4,
+      "high": 24.4,
+      "low": 22.9,
+      "close": 23.599999999999998,
+      "volume": 1085,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-01",
+      "open": 23.44,
+      "high": 24.44,
+      "low": 22.94,
+      "close": 23.64,
+      "volume": 1086,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-02",
+      "open": 23.48,
+      "high": 24.48,
+      "low": 22.98,
+      "close": 23.68,
+      "volume": 1087,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-05",
+      "open": 23.52,
+      "high": 24.52,
+      "low": 23.02,
+      "close": 23.72,
+      "volume": 1088,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-06",
+      "open": 23.56,
+      "high": 24.56,
+      "low": 23.06,
+      "close": 23.759999999999998,
+      "volume": 1089,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-07",
+      "open": 23.6,
+      "high": 24.6,
+      "low": 23.1,
+      "close": 23.8,
+      "volume": 1090,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-08",
+      "open": 23.64,
+      "high": 24.64,
+      "low": 23.14,
+      "close": 23.84,
+      "volume": 1091,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-09",
+      "open": 23.68,
+      "high": 24.68,
+      "low": 23.18,
+      "close": 23.88,
+      "volume": 1092,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-12",
+      "open": 23.72,
+      "high": 24.72,
+      "low": 23.22,
+      "close": 23.919999999999998,
+      "volume": 1093,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-13",
+      "open": 23.76,
+      "high": 24.76,
+      "low": 23.26,
+      "close": 23.96,
+      "volume": 1094,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-14",
+      "open": 23.8,
+      "high": 24.8,
+      "low": 23.3,
+      "close": 24,
+      "volume": 1095,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-15",
+      "open": 23.84,
+      "high": 24.84,
+      "low": 23.34,
+      "close": 24.04,
+      "volume": 1096,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-16",
+      "open": 23.88,
+      "high": 24.88,
+      "low": 23.38,
+      "close": 24.08,
+      "volume": 1097,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-19",
+      "open": 23.92,
+      "high": 24.92,
+      "low": 23.42,
+      "close": 24.12,
+      "volume": 1098,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-20",
+      "open": 23.96,
+      "high": 24.96,
+      "low": 23.46,
+      "close": 24.16,
+      "volume": 1099,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-21",
+      "open": 24,
+      "high": 25,
+      "low": 23.5,
+      "close": 24.2,
+      "volume": 1100,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-22",
+      "open": 24.04,
+      "high": 25.04,
+      "low": 23.54,
+      "close": 24.24,
+      "volume": 1101,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-23",
+      "open": 24.08,
+      "high": 25.08,
+      "low": 23.58,
+      "close": 24.279999999999998,
+      "volume": 1102,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-26",
+      "open": 24.12,
+      "high": 25.12,
+      "low": 23.62,
+      "close": 24.32,
+      "volume": 1103,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-27",
+      "open": 24.16,
+      "high": 25.16,
+      "low": 23.66,
+      "close": 24.36,
+      "volume": 1104,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-28",
+      "open": 24.2,
+      "high": 25.2,
+      "low": 23.7,
+      "close": 24.4,
+      "volume": 1105,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-29",
+      "open": 24.240000000000002,
+      "high": 25.240000000000002,
+      "low": 23.740000000000002,
+      "close": 24.44,
+      "volume": 1106,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-05-30",
+      "open": 24.28,
+      "high": 25.28,
+      "low": 23.78,
+      "close": 24.48,
+      "volume": 1107,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-02",
+      "open": 24.32,
+      "high": 25.32,
+      "low": 23.82,
+      "close": 24.52,
+      "volume": 1108,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-03",
+      "open": 24.36,
+      "high": 25.36,
+      "low": 23.86,
+      "close": 24.56,
+      "volume": 1109,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-04",
+      "open": 24.4,
+      "high": 25.4,
+      "low": 23.9,
+      "close": 24.599999999999998,
+      "volume": 1110,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-05",
+      "open": 24.44,
+      "high": 25.44,
+      "low": 23.94,
+      "close": 24.64,
+      "volume": 1111,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-06",
+      "open": 24.48,
+      "high": 25.48,
+      "low": 23.98,
+      "close": 24.68,
+      "volume": 1112,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-09",
+      "open": 24.52,
+      "high": 25.52,
+      "low": 24.02,
+      "close": 24.72,
+      "volume": 1113,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-10",
+      "open": 24.560000000000002,
+      "high": 25.560000000000002,
+      "low": 24.060000000000002,
+      "close": 24.76,
+      "volume": 1114,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-11",
+      "open": 24.6,
+      "high": 25.6,
+      "low": 24.1,
+      "close": 24.8,
+      "volume": 1115,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-12",
+      "open": 24.64,
+      "high": 25.64,
+      "low": 24.14,
+      "close": 24.84,
+      "volume": 1116,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-13",
+      "open": 24.68,
+      "high": 25.68,
+      "low": 24.18,
+      "close": 24.88,
+      "volume": 1117,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-16",
+      "open": 24.72,
+      "high": 25.72,
+      "low": 24.22,
+      "close": 24.919999999999998,
+      "volume": 1118,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-17",
+      "open": 24.759999999999998,
+      "high": 25.759999999999998,
+      "low": 24.259999999999998,
+      "close": 24.959999999999997,
+      "volume": 1119,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-18",
+      "open": 24.8,
+      "high": 25.8,
+      "low": 24.3,
+      "close": 25,
+      "volume": 1120,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-19",
+      "open": 24.84,
+      "high": 25.84,
+      "low": 24.34,
+      "close": 25.04,
+      "volume": 1121,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-20",
+      "open": 24.88,
+      "high": 25.88,
+      "low": 24.38,
+      "close": 25.08,
+      "volume": 1122,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-23",
+      "open": 24.92,
+      "high": 25.92,
+      "low": 24.42,
+      "close": 25.12,
+      "volume": 1123,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-24",
+      "open": 24.96,
+      "high": 25.96,
+      "low": 24.46,
+      "close": 25.16,
+      "volume": 1124,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-25",
+      "open": 25,
+      "high": 26,
+      "low": 24.5,
+      "close": 25.2,
+      "volume": 1125,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-26",
+      "open": 25.04,
+      "high": 26.04,
+      "low": 24.54,
+      "close": 25.24,
+      "volume": 1126,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-27",
+      "open": 25.08,
+      "high": 26.08,
+      "low": 24.58,
+      "close": 25.279999999999998,
+      "volume": 1127,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-06-30",
+      "open": 25.12,
+      "high": 26.12,
+      "low": 24.62,
+      "close": 25.32,
+      "volume": 1128,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-01",
+      "open": 25.16,
+      "high": 26.16,
+      "low": 24.66,
+      "close": 25.36,
+      "volume": 1129,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-02",
+      "open": 25.2,
+      "high": 26.2,
+      "low": 24.7,
+      "close": 25.4,
+      "volume": 1130,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-03",
+      "open": 25.240000000000002,
+      "high": 26.240000000000002,
+      "low": 24.740000000000002,
+      "close": 25.44,
+      "volume": 1131,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-04",
+      "open": 25.28,
+      "high": 26.28,
+      "low": 24.78,
+      "close": 25.48,
+      "volume": 1132,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-07",
+      "open": 25.32,
+      "high": 26.32,
+      "low": 24.82,
+      "close": 25.52,
+      "volume": 1133,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-08",
+      "open": 25.36,
+      "high": 26.36,
+      "low": 24.86,
+      "close": 25.56,
+      "volume": 1134,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-09",
+      "open": 25.4,
+      "high": 26.4,
+      "low": 24.9,
+      "close": 25.599999999999998,
+      "volume": 1135,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-10",
+      "open": 25.44,
+      "high": 26.44,
+      "low": 24.94,
+      "close": 25.64,
+      "volume": 1136,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-11",
+      "open": 25.48,
+      "high": 26.48,
+      "low": 24.98,
+      "close": 25.68,
+      "volume": 1137,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-14",
+      "open": 25.52,
+      "high": 26.52,
+      "low": 25.02,
+      "close": 25.72,
+      "volume": 1138,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-15",
+      "open": 25.560000000000002,
+      "high": 26.560000000000002,
+      "low": 25.060000000000002,
+      "close": 25.76,
+      "volume": 1139,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-16",
+      "open": 25.6,
+      "high": 26.6,
+      "low": 25.1,
+      "close": 25.8,
+      "volume": 1140,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-17",
+      "open": 25.64,
+      "high": 26.64,
+      "low": 25.14,
+      "close": 25.84,
+      "volume": 1141,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-18",
+      "open": 25.68,
+      "high": 26.68,
+      "low": 25.18,
+      "close": 25.88,
+      "volume": 1142,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-21",
+      "open": 25.72,
+      "high": 26.72,
+      "low": 25.22,
+      "close": 25.919999999999998,
+      "volume": 1143,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-22",
+      "open": 25.759999999999998,
+      "high": 26.759999999999998,
+      "low": 25.259999999999998,
+      "close": 25.959999999999997,
+      "volume": 1144,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-23",
+      "open": 25.8,
+      "high": 26.8,
+      "low": 25.3,
+      "close": 26,
+      "volume": 1145,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-24",
+      "open": 25.84,
+      "high": 26.84,
+      "low": 25.34,
+      "close": 26.04,
+      "volume": 1146,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-25",
+      "open": 25.88,
+      "high": 26.88,
+      "low": 25.38,
+      "close": 26.08,
+      "volume": 1147,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-28",
+      "open": 25.92,
+      "high": 26.92,
+      "low": 25.42,
+      "close": 26.12,
+      "volume": 1148,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-29",
+      "open": 25.96,
+      "high": 26.96,
+      "low": 25.46,
+      "close": 26.16,
+      "volume": 1149,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-30",
+      "open": 26,
+      "high": 27,
+      "low": 25.5,
+      "close": 26.2,
+      "volume": 1150,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-07-31",
+      "open": 26.04,
+      "high": 27.04,
+      "low": 25.54,
+      "close": 26.24,
+      "volume": 1151,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-01",
+      "open": 26.08,
+      "high": 27.08,
+      "low": 25.58,
+      "close": 26.279999999999998,
+      "volume": 1152,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-04",
+      "open": 26.12,
+      "high": 27.12,
+      "low": 25.62,
+      "close": 26.32,
+      "volume": 1153,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-05",
+      "open": 26.16,
+      "high": 27.16,
+      "low": 25.66,
+      "close": 26.36,
+      "volume": 1154,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-06",
+      "open": 26.2,
+      "high": 27.2,
+      "low": 25.7,
+      "close": 26.4,
+      "volume": 1155,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-07",
+      "open": 26.240000000000002,
+      "high": 27.240000000000002,
+      "low": 25.740000000000002,
+      "close": 26.44,
+      "volume": 1156,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-08",
+      "open": 26.28,
+      "high": 27.28,
+      "low": 25.78,
+      "close": 26.48,
+      "volume": 1157,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-11",
+      "open": 26.32,
+      "high": 27.32,
+      "low": 25.82,
+      "close": 26.52,
+      "volume": 1158,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-12",
+      "open": 26.36,
+      "high": 27.36,
+      "low": 25.86,
+      "close": 26.56,
+      "volume": 1159,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-13",
+      "open": 26.4,
+      "high": 27.4,
+      "low": 25.9,
+      "close": 26.599999999999998,
+      "volume": 1160,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-14",
+      "open": 26.44,
+      "high": 27.44,
+      "low": 25.94,
+      "close": 26.64,
+      "volume": 1161,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-15",
+      "open": 26.48,
+      "high": 27.48,
+      "low": 25.98,
+      "close": 26.68,
+      "volume": 1162,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-18",
+      "open": 26.52,
+      "high": 27.52,
+      "low": 26.02,
+      "close": 26.72,
+      "volume": 1163,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-19",
+      "open": 26.560000000000002,
+      "high": 27.560000000000002,
+      "low": 26.060000000000002,
+      "close": 26.76,
+      "volume": 1164,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-20",
+      "open": 26.6,
+      "high": 27.6,
+      "low": 26.1,
+      "close": 26.8,
+      "volume": 1165,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-21",
+      "open": 26.64,
+      "high": 27.64,
+      "low": 26.14,
+      "close": 26.84,
+      "volume": 1166,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-22",
+      "open": 26.68,
+      "high": 27.68,
+      "low": 26.18,
+      "close": 26.88,
+      "volume": 1167,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-25",
+      "open": 26.72,
+      "high": 27.72,
+      "low": 26.22,
+      "close": 26.919999999999998,
+      "volume": 1168,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-26",
+      "open": 26.759999999999998,
+      "high": 27.759999999999998,
+      "low": 26.259999999999998,
+      "close": 26.959999999999997,
+      "volume": 1169,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-27",
+      "open": 26.8,
+      "high": 27.8,
+      "low": 26.3,
+      "close": 27,
+      "volume": 1170,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-28",
+      "open": 26.84,
+      "high": 27.84,
+      "low": 26.34,
+      "close": 27.04,
+      "volume": 1171,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-08-29",
+      "open": 26.88,
+      "high": 27.88,
+      "low": 26.38,
+      "close": 27.08,
+      "volume": 1172,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-01",
+      "open": 26.92,
+      "high": 27.92,
+      "low": 26.42,
+      "close": 27.12,
+      "volume": 1173,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-02",
+      "open": 26.96,
+      "high": 27.96,
+      "low": 26.46,
+      "close": 27.16,
+      "volume": 1174,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-03",
+      "open": 27,
+      "high": 28,
+      "low": 26.5,
+      "close": 27.2,
+      "volume": 1175,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-04",
+      "open": 27.04,
+      "high": 28.04,
+      "low": 26.54,
+      "close": 27.24,
+      "volume": 1176,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-05",
+      "open": 27.08,
+      "high": 28.08,
+      "low": 26.58,
+      "close": 27.279999999999998,
+      "volume": 1177,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-08",
+      "open": 27.12,
+      "high": 28.12,
+      "low": 26.62,
+      "close": 27.32,
+      "volume": 1178,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-09",
+      "open": 27.16,
+      "high": 28.16,
+      "low": 26.66,
+      "close": 27.36,
+      "volume": 1179,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-10",
+      "open": 27.2,
+      "high": 28.2,
+      "low": 26.7,
+      "close": 27.4,
+      "volume": 1180,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-11",
+      "open": 27.240000000000002,
+      "high": 28.240000000000002,
+      "low": 26.740000000000002,
+      "close": 27.44,
+      "volume": 1181,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-12",
+      "open": 27.28,
+      "high": 28.28,
+      "low": 26.78,
+      "close": 27.48,
+      "volume": 1182,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-15",
+      "open": 27.32,
+      "high": 28.32,
+      "low": 26.82,
+      "close": 27.52,
+      "volume": 1183,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-16",
+      "open": 27.36,
+      "high": 28.36,
+      "low": 26.86,
+      "close": 27.56,
+      "volume": 1184,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-17",
+      "open": 27.4,
+      "high": 28.4,
+      "low": 26.9,
+      "close": 27.599999999999998,
+      "volume": 1185,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-18",
+      "open": 27.44,
+      "high": 28.44,
+      "low": 26.94,
+      "close": 27.64,
+      "volume": 1186,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-19",
+      "open": 27.48,
+      "high": 28.48,
+      "low": 26.98,
+      "close": 27.68,
+      "volume": 1187,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-22",
+      "open": 27.52,
+      "high": 28.52,
+      "low": 27.02,
+      "close": 27.72,
+      "volume": 1188,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-23",
+      "open": 27.560000000000002,
+      "high": 28.560000000000002,
+      "low": 27.060000000000002,
+      "close": 27.76,
+      "volume": 1189,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-24",
+      "open": 27.6,
+      "high": 28.6,
+      "low": 27.1,
+      "close": 27.8,
+      "volume": 1190,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-25",
+      "open": 27.64,
+      "high": 28.64,
+      "low": 27.14,
+      "close": 27.84,
+      "volume": 1191,
+      "source_id": "fixture"
+    },
+    {
+      "date": "2025-09-26",
+      "open": 27.68,
+      "high": 28.68,
+      "low": 27.18,
+      "close": 27.88,
+      "volume": 1192,
+      "source_id": "fixture"
+    }
+  ],
+  "price_basis": "raw",
+  "valuation": [
+    {
+      "name": "base",
+      "fcff": [
+        100,
+        110,
+        120,
+        130,
+        140
+      ],
+      "wacc": 0.1,
+      "growth": 0.025,
+      "cash": 100,
+      "debt": 300,
+      "shares": 100,
+      "assumption_note": "Synthetic illustration only",
+      "source_ids": [
+        "fixture"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "Demonstration",
+      "claims": [
+        {
+          "text": "All figures are synthetic and do not describe a listed security.",
+          "kind": "fact",
+          "source_ids": [
+            "fixture"
+          ]
+        }
+      ]
+    }
+  ]
+}

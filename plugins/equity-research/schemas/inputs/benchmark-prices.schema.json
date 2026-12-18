@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "maxItems": 10000,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "benchmark_id",
+      "date",
+      "close",
+      "currency",
+      "price_basis",
+      "source_ids"
+    ],
+    "properties": {
+      "benchmark_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      },
+      "date": {
+        "type": "string",
+        "format": "date"
+      },
+      "close": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1e+100
+      },
+      "currency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "price_basis": {
+        "enum": [
+          "raw",
+          "split_adjusted",
+          "total_return_adjusted"
+        ]
+      },
+      "source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    }
+  }
+}

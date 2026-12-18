@@ -1,0 +1,639 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "blocked"
+      ]
+    },
+    "latest_events": {
+      "type": "array",
+      "items": {
+        "$ref": "../inputs/corporate-events.schema.json#/properties/events/items"
+      }
+    },
+    "impacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "conditional": {
+            "type": "boolean"
+          },
+          "forecast_adjustment_allowed": {
+            "const": false
+          },
+          "already_reflected": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "input_metrics": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1,
+                      "uniqueItems": true
+                    },
+                    "basis": {
+                      "enum": [
+                        "scenario",
+                        "management_estimate",
+                        "calculated_from_reported"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "input_metrics",
+                    "source_ids",
+                    "basis"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "event_id",
+          "conditional",
+          "forecast_adjustment_allowed",
+          "already_reflected",
+          "metrics"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "market_study": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "benchmark": {
+              "type": "string",
+              "minLength": 1
+            },
+            "price_basis": {
+              "enum": [
+                "split_adjusted",
+                "total_return_adjusted"
+              ]
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "available_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "windows": {
+                    "type": "object",
+                    "properties": {
+                      "1": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "descriptive",
+                              "confounded",
+                              "insufficient_sessions",
+                              "ambiguous_close_timestamp"
+                            ]
+                          },
+                          "stock_return": {
+                            "type": "number"
+                          },
+                          "benchmark_return": {
+                            "type": "number"
+                          },
+                          "excess_return": {
+                            "type": "number"
+                          },
+                          "overlapping_event_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "source_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          },
+                          "market_model_car": {
+                            "type": "number"
+                          },
+                          "market_model_source_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          },
+                          "estimation_sessions": {
+                            "type": "integer",
+                            "minimum": 60
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "descriptive",
+                                    "confounded"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "required": [
+                                "stock_return",
+                                "benchmark_return",
+                                "excess_return",
+                                "overlapping_event_ids",
+                                "source_ids"
+                              ]
+                            },
+                            "else": {
+                              "maxProperties": 1
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "market_model_car"
+                              ]
+                            },
+                            "then": {
+                              "required": [
+                                "market_model_source_ids",
+                                "estimation_sessions"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "descriptive"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "5": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "descriptive",
+                              "confounded",
+                              "insufficient_sessions",
+                              "ambiguous_close_timestamp"
+                            ]
+                          },
+                          "stock_return": {
+                            "type": "number"
+                          },
+                          "benchmark_return": {
+                            "type": "number"
+                          },
+                          "excess_return": {
+                            "type": "number"
+                          },
+                          "overlapping_event_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "source_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          },
+                          "market_model_car": {
+                            "type": "number"
+                          },
+                          "market_model_source_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          },
+                          "estimation_sessions": {
+                            "type": "integer",
+                            "minimum": 60
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "descriptive",
+                                    "confounded"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "required": [
+                                "stock_return",
+                                "benchmark_return",
+                                "excess_return",
+                                "overlapping_event_ids",
+                                "source_ids"
+                              ]
+                            },
+                            "else": {
+                              "maxProperties": 1
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "market_model_car"
+                              ]
+                            },
+                            "then": {
+                              "required": [
+                                "market_model_source_ids",
+                                "estimation_sessions"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "descriptive"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "20": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "descriptive",
+                              "confounded",
+                              "insufficient_sessions",
+                              "ambiguous_close_timestamp"
+                            ]
+                          },
+                          "stock_return": {
+                            "type": "number"
+                          },
+                          "benchmark_return": {
+                            "type": "number"
+                          },
+                          "excess_return": {
+                            "type": "number"
+                          },
+                          "overlapping_event_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "source_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          },
+                          "market_model_car": {
+                            "type": "number"
+                          },
+                          "market_model_source_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          },
+                          "estimation_sessions": {
+                            "type": "integer",
+                            "minimum": 60
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "descriptive",
+                                    "confounded"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "required": [
+                                "stock_return",
+                                "benchmark_return",
+                                "excess_return",
+                                "overlapping_event_ids",
+                                "source_ids"
+                              ]
+                            },
+                            "else": {
+                              "maxProperties": 1
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "market_model_car"
+                              ]
+                            },
+                            "then": {
+                              "required": [
+                                "market_model_source_ids",
+                                "estimation_sessions"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "descriptive"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "60": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "enum": [
+                              "descriptive",
+                              "confounded",
+                              "insufficient_sessions",
+                              "ambiguous_close_timestamp"
+                            ]
+                          },
+                          "stock_return": {
+                            "type": "number"
+                          },
+                          "benchmark_return": {
+                            "type": "number"
+                          },
+                          "excess_return": {
+                            "type": "number"
+                          },
+                          "overlapping_event_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "source_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          },
+                          "market_model_car": {
+                            "type": "number"
+                          },
+                          "market_model_source_ids": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          },
+                          "estimation_sessions": {
+                            "type": "integer",
+                            "minimum": 60
+                          }
+                        },
+                        "required": [
+                          "status"
+                        ],
+                        "additionalProperties": false,
+                        "allOf": [
+                          {
+                            "if": {
+                              "properties": {
+                                "status": {
+                                  "enum": [
+                                    "descriptive",
+                                    "confounded"
+                                  ]
+                                }
+                              }
+                            },
+                            "then": {
+                              "required": [
+                                "stock_return",
+                                "benchmark_return",
+                                "excess_return",
+                                "overlapping_event_ids",
+                                "source_ids"
+                              ]
+                            },
+                            "else": {
+                              "maxProperties": 1
+                            }
+                          },
+                          {
+                            "if": {
+                              "required": [
+                                "market_model_car"
+                              ]
+                            },
+                            "then": {
+                              "required": [
+                                "market_model_source_ids",
+                                "estimation_sessions"
+                              ],
+                              "properties": {
+                                "status": {
+                                  "const": "descriptive"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "1",
+                      "5",
+                      "20",
+                      "60"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "pre_event_5_session_return": {
+                    "type": "number"
+                  },
+                  "pre_event_source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "pre_event_daily_volatility_20": {
+                    "type": "number"
+                  },
+                  "volatility_source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "next_session_volume_ratio": {
+                    "type": "number"
+                  },
+                  "volume_source_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "id",
+                  "available_at",
+                  "windows"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "limitations": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "benchmark",
+            "price_basis",
+            "events",
+            "limitations"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "as_of",
+    "issuer",
+    "currency",
+    "coverage",
+    "latest_events",
+    "impacts",
+    "market_study",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

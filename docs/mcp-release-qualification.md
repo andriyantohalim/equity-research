@@ -1,0 +1,7 @@
+# M156 release qualification
+
+This is a candidate, not v1.0. The existing release_gate.py now requires a supplemental MCP evidence packet whenever the staged archive includes scripts/equity_mcp_server.py. The prepare command creates unreviewed entries; the check command fails closed until the exact staged revision and archive have reviewed container, SDK dependency, transport, OAuth, isolation, signed artifact, retention/recovery, security, download UI, both Python protocol suites and repeated installed-host evidence. The base image digest and complete service lock and audit remain outstanding.
+
+Run the canonical Python 3.11/3.12 CI including the SDK stdio and HTTP application protocol tests. The explicitly triggered MCP container qualification workflow builds Linux and runs offline synthetic execution in the hardened container; it does not certify real HTTPS or OAuth. Separately validate a real TLS listener, a reviewed OAuth authorization server/resource server integration, secure credential handling, expiry and revocation, and actual installed-host traces using docs/mcp-host-acceptance.md. Inspect original artifact bytes and signatures, and execute recovery and rollback exercises. No fabricated trace, digest, screenshot or source test can substitute for those external checks.
+
+Do not publish or tag v1.0 until all existing and new gates are met and independent manual release approval is obtained. The current bearer registry and ephemeral storage are only suitable for controlled private beta development, not a production multi-tenant service.

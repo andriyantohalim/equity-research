@@ -1,0 +1,20 @@
+{
+  "version": "institutional-3.0",
+  "page": "A4",
+  "margin_pt": 48,
+  "pptx_ratio": "16:9",
+  "body_pt": 10,
+  "table_pt": 9,
+  "profiles": {
+    "quick": {
+      "target_pages": "2–4"
+    },
+    "standard": {
+      "target_pages": "8–13 main pages plus evidence appendix; evidence-driven"
+    },
+    "comprehensive": {
+      "target_pages": "15–25 main pages plus evidence appendix; evidence-driven"
+    }
+  },
+  "note": "Profiles describe editorial targets only; never truncate validated content or change publication status."
+}

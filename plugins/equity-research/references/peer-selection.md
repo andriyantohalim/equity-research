@@ -1,0 +1,4 @@
+# Peer selection
+Each peer has a stable issuer identifier (ticker + exchange for public companies; name + private marker otherwise), relationship (direct, indirect, emerging, substitute, supplier, customer, valuation), reason, source IDs, and explicitly eligible purposes (strategic, financial, valuation). A supplier/customer is not automatically a competitor; do not use private entities for numerical ranking absent comparable financial disclosures. Distinguish product market from corporate scope. Do not select peers by desired valuation outcome. Record excluded candidates and reasons in narrative. The deterministic validator verifies shape, identity uniqueness, sources and declared eligibility, not economic truth.
+
+Represent a private entity with a stable name-based ticker identifier and exchange PRIVATE; only strategic purpose is supported by the current implementation, including sourced market share where appropriate. Do not fabricate a listing.

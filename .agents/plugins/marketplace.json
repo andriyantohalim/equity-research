@@ -1,0 +1,20 @@
+{
+  "name": "equity-research",
+  "interface": {
+    "displayName": "Equity Research"
+  },
+  "plugins": [
+    {
+      "name": "equity-research",
+      "source": {
+        "source": "local",
+        "path": "./plugins/equity-research"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

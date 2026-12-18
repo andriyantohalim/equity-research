@@ -1,0 +1,16 @@
+# Local regression baseline (M01)
+
+GitHub Actions is optional. Run on a clean checkout using Python 3.11 or 3.12, with output outside the repository (or in an ignored directory). Hosted workflow failures, including jobs that never start because of billing, are covered in [GitHub Actions checks](github-actions.md).
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r plugins/equity-research/requirements-reporting.txt -r plugins/equity-research/requirements-guardrails.txt -r plugins/equity-research/requirements-testing.txt
+python scripts/local_regression.py --out /tmp/equity-regression-UNIQUE
+```
+
+Use the corresponding Windows virtual environment activation on Windows. The runner captures revision, exit codes, output digests, dependency inventory, the full unit suite, synthetic calculations and report reproducibility evidence. Install coverage==7.10.7 and, for the `lint` check, the ruff version from `plugins/equity-research/requirements-testing.txt` before running. Retain the entire fresh external output directory for the dual-Python release evidence collector. A skipped test, dirty tree or failed command blocks PASS. Retain the JSON locally; inspect logs for sensitive information before sharing. No live financial data, production key or paid CI required. A successful synthetic test run is not real-equity or host acceptance.
+
+Baseline status: NOT VERIFIED unless a retained regression result matches the exact candidate revision and supported Python environment. Earlier test logs do not certify a changed revision.
+
+For a retained report directory, run `python plugins/equity-research/scripts/verify_reports.py --directory PATH` to reopen all five formats and validate audit/model hashes, order, rating and disclaimers. This does not certify visual layout, external formula recalculation or source truth.

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "category",
+      "title",
+      "event_date",
+      "available_on",
+      "state",
+      "source_ids"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "enum": [
+          "earnings",
+          "guidance",
+          "corporate_action",
+          "regulatory",
+          "industry",
+          "macro",
+          "other"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "event_date": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "available_on": {
+        "type": "string",
+        "format": "date"
+      },
+      "state": {
+        "enum": [
+          "occurred",
+          "scheduled",
+          "estimated",
+          "disputed"
+        ]
+      },
+      "source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "additionalProperties": false
+  }
+}

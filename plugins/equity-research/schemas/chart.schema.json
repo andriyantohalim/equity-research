@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chart exhibit metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "chart_id",
+    "section",
+    "priority",
+    "factual_brief"
+  ],
+  "properties": {
+    "chart_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "section": {
+      "type": "string",
+      "minLength": 1
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "factual_brief": {
+      "type": "boolean"
+    }
+  }
+}

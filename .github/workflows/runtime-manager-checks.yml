@@ -1,0 +1,134 @@
+name: Runtime manager checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'runtime-manager/**'
+      - 'packaging/**'
+      - 'plugins/equity-research/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/runtime-manager-checks.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'runtime-manager/**'
+      - 'packaging/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'plugins/equity-research/**'
+      - '.github/workflows/runtime-manager-checks.yml'
+  workflow_dispatch:
+    inputs:
+      hosted_matrix:
+        description: Run all hosted native OS jobs (may incur charges)
+        type: boolean
+        default: false
+      sdk_probe:
+        description: Install MCP SDK in disposable venv and run real diagnostic client (network)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || (github.event_name == 'workflow_dispatch' && inputs.hosted_matrix) || !vars.CI_RUNNER || vars.CI_RUNNER == 'ubuntu-latest') && '["ubuntu-latest","windows-latest","macos-15","macos-15-intel"]' || format('["{0}"]', vars.CI_RUNNER)) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: runtime-manager
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      # Install into the runner tool cache, not system directories. Also works
+      # when Go is absent from the self-hosted service user's PATH.
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: '1.26.10'
+          check-latest: false
+          cache: false
+      - name: Verify native toolchain
+        shell: bash
+        run: |
+          go version
+          go env GOOS GOARCH
+      - name: Test native runtime manager
+        run: go test -race ./...
+      - name: Static analysis
+        run: go vet ./...
+      - name: Compile native executable outside checkout
+        shell: bash
+        run: |
+          name=runtime-manager
+          if [ "$RUNNER_OS" = Windows ]; then name=runtime-manager.exe; fi
+          go build -trimpath -o "$RUNNER_TEMP/$name" ./cmd/runtime-manager
+          go build -trimpath -o "$RUNNER_TEMP/software-$name" ./cmd/software-manager
+          echo "NATIVE_LAUNCHER=$RUNNER_TEMP/$name" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        if: runner.environment != 'self-hosted'
+        with:
+          python-version: '3.12'
+      - name: Verify generated private desktop candidates
+        working-directory: .
+        shell: bash
+        run: |
+          set -euo pipefail
+          py=python
+          if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then py=python3.12; fi
+          "$py" --version
+          export PYTHONDONTWRITEBYTECODE=1
+          stage="$RUNNER_TEMP/runtime-stage-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          "$py" -m unittest discover -s tests -p 'test_desktop*.py' -v
+          "$py" scripts/package_public.py --out "$stage"
+          "$py" packaging/desktop_smoke.py --archive "$stage/equity-research-public-staging.zip" --binary "$NATIVE_LAUNCHER"
+          "$py" -m unittest discover -s tests -p 'test_platform_lock.py' -v
+      - name: Actual native diagnostic MCP client (explicit online opt-in)
+        if: github.event_name == 'workflow_dispatch' && inputs.sdk_probe
+        working-directory: .
+        shell: bash
+        run: |
+          set -euo pipefail
+          py=python
+          if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then py=python3.12; fi
+          dir=$(mktemp -d "$RUNNER_TEMP/native-sdk.XXXXXX")
+          trap 'rm -rf -- "$dir"' EXIT
+          "$py" -m venv "$dir/venv"
+          interpreter="$dir/venv/bin/python"
+          if [ "$RUNNER_OS" = Windows ]; then interpreter="$dir/venv/Scripts/python.exe"; fi
+          "$interpreter" -m pip install -r plugins/equity-research/scripts/requirements-mcp.txt
+          "$interpreter" -m pip check
+          "$interpreter" -c "import importlib.metadata as m; assert m.version('mcp') == '2.3.0'"
+          "$interpreter" packaging/native_mcp_probe.py --binary "$NATIVE_LAUNCHER" --package plugins/equity-research
+  cross-compile:
+    runs-on: ${{ ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || (github.event_name == 'workflow_dispatch' && inputs.hosted_matrix) || !vars.CI_RUNNER || vars.CI_RUNNER == 'ubuntu-latest') && 'ubuntu-latest' || vars.CI_RUNNER }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: runtime-manager
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      # Install into the runner tool cache, not system directories. Also works
+      # when Go is absent from the self-hosted service user's PATH.
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: '1.26.10'
+          check-latest: false
+          cache: false
+      - name: Cross-compile supported target candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          go version
+          for os in linux darwin windows; do
+            for arch in amd64 arm64; do
+              CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build -trimpath -o "$RUNNER_TEMP/runtime-manager-$os-$arch" ./cmd/runtime-manager
+              CGO_ENABLED=0 GOOS="$os" GOARCH="$arch" go build -trimpath -o "$RUNNER_TEMP/software-manager-$os-$arch" ./cmd/software-manager
+            done
+          done

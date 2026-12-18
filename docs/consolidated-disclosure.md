@@ -1,0 +1,3 @@
+# Consolidated research disclosure
+
+The canonical disclaimer includes the best-effort data-access limitations, lack of independent audit, investment risk and historical-performance caveat. Main reports use one dedicated final disclosure section: a PDF page, a Word page break, a presentation slide, an Excel sheet or an HTML section. Keep the short research-only conclusion and report-specific limitations near affected evidence. The text is not an approved legal disclaimer. Never use it to waive the research-only publication policy. Native visual qualification remains required.

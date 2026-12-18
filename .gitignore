@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+.hypothesis/
+.venv/
+node_modules/
+
+# Local research and evaluation artifacts
+output/

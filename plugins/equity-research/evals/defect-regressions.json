@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "REG-001",
+      "description": "Missing provider response must not manufacture financial rows",
+      "test": "test_acquisition_fallback.py",
+      "method": "test_cli_partial_after_identity"
+    },
+    {
+      "id": "REG-002",
+      "description": "Wrong issuer cannot silently fall back",
+      "test": "test_data_provider.py",
+      "method": "test_integrity_failure_does_not_fallback"
+    },
+    {
+      "id": "REG-003",
+      "description": "Later filing and mixed accessions must not leak into point-in-time results",
+      "test": "test_providers.py",
+      "method": "test_point_in_time_and_accession"
+    },
+    {
+      "id": "REG-004",
+      "description": "Changed canonical price volume invalidates receipt",
+      "test": "test_snapshot_receipt.py",
+      "method": "test_exact_snapshot_and_implementation_binding"
+    },
+    {
+      "id": "REG-005",
+      "description": "Unobserved skill execution cannot be marked passing",
+      "test": "test_evaluate.py",
+      "method": "test_critical_and_missing_trace"
+    }
+  ],
+  "scope": "Existing regression scenarios, not authenticated production incident history."
+}

@@ -1,0 +1,14 @@
+matplotlib>=3.8,<4
+python-docx>=1.1,<2
+XlsxWriter>=3.2,<4
+python-pptx>=1.0,<2
+reportlab>=4,<5
+pypdf>=5,<7
+Jinja2>=3.1,<4
+Pillow>=13,<14
+scipy>=1.11,<2
+
+# Session-indexed OHLCV chart rendering
+mplfinance>=0.12.10b0,<0.13
+pandas>=2.1,<4
+numpy>=1.26,<3
