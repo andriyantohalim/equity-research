@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Windows portability fixes
+
+- `scripts/install.ps1`: the Python 3.11/3.12 discovery probe no longer embeds double quotes, which Windows PowerShell 5.1 drops when it builds a native command line, and a launcher error on stderr no longer becomes a terminating error. Previously every probe failed, so the installer reported `Python: not found` and offered a winget install on machines that already had a supported interpreter.
+- `scripts/sync_skill_policies.py`: member text is compared with CRLF normalised to LF, so `scripts/validate.py` and the repository skill-policy tests accept a Windows checkout instead of reporting a modified skill preflight.
+- `scripts/export_public_snapshot.py`: `git archive` runs with `core.autocrlf=false`, so exported snapshot bytes and their recorded digests match the stored LF blobs on Windows.
+- Added `.gitattributes` (`* text=auto eol=lf`, `*.png binary`) so Windows clones keep LF content; documented the Windows install, validation and local-regression commands and the observed Windows run.
+- No change to the publication gate, policy engine, ratings or evidence scope. A local Windows developer run is not CI evidence, host acceptance or regulatory approval.
+
 ## 0.99.19 — inline chat visualization
 
 - Deterministic standard-library `scripts/chat_charts.py` builds host-native inline chart blocks from validated snapshots and existing calculators for technical/risk, fundamental, valuation, dividend, earnings, segment, competitive and macro views, with row caps, labels and source attribution.

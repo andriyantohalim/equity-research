@@ -92,11 +92,19 @@ function Get-PythonVersion {
     param([string]$Exe, [string[]]$Prefix)
     $probe = @()
     if ($Prefix) { $probe += $Prefix }
-    $probe += @('-c', 'import sys; print("%d.%d" % sys.version_info[:2])')
+    # Keep the probe free of double quotes: Windows PowerShell 5.1 drops embedded
+    # quotes when it builds the native command line, which made every probe fail.
+    $probe += @('-c', "import sys; print('.'.join(map(str, sys.version_info[:2])))")
+    # A wrong launcher version (for example 'py -3.11' when it is not installed)
+    # writes to stderr; that must not become a terminating error.
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
     try {
         $result = & $Exe @probe 2>$null
     } catch {
         return $null
+    } finally {
+        $ErrorActionPreference = $previous
     }
     if ($LASTEXITCODE -ne 0) { return $null }
     if (-not $result) { return $null }

@@ -69,13 +69,15 @@ Live prices, filings and report files need authorized host tools or data. Missin
 ## Develop locally
 
 ```sh
-bash scripts/install.sh --profile dev        # Windows: .\scripts\install.ps1 -Profile dev
+bash scripts/install.sh --profile dev        # Windows: powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Profile dev
 source .venv/bin/activate                    # Windows: .venv\Scripts\Activate.ps1
-python3 scripts/validate.py
+python3 scripts/validate.py                  # Windows: python scripts\validate.py
 python3 -m ruff check .
 python3 -m unittest discover -s plugins/equity-research/tests -v
 python3 -m unittest discover -s tests -v
 ```
+
+On Windows the interpreter is `python` (3.11 or 3.12); a `python3` command there is often an unrelated interpreter. Keep LF line endings — `.gitattributes` pins them, and the structural checks compare exact content.
 
 The canonical offline gate is `python3 scripts/local_regression.py --out /fresh/external/directory`. This tree is a single-commit snapshot of private development: work and open pull requests in the private development repository when you have access. It is a release candidate, not a certified public launch — read [current status](docs/status.md) before distributing.
 

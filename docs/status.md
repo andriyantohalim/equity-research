@@ -20,6 +20,8 @@ python3 scripts/local_regression.py --out /fresh/external/directory
 
 `local_regression.py` is the canonical gate: it runs the unit suite under coverage, the schema contracts, the synthetic research and five-format rendering pipeline, repeat-render reproducibility, the fail-closed publication smoke test and the performance budget, and records each command's exit code. See [local regression](local-regression.md).
 
+Local Windows developer run (2026-12-22, Windows 11, Windows PowerShell 5.1, CPython 3.12.7, `scripts\install.ps1 -Profile dev`): the installer created `.venv` and passed `doctor --require dev`; `scripts/validate.py`, `ruff check .`, the plugin unit suite and the repository unit suite exited 0 with no skipped test. Three Windows defects were found and fixed by that run ([changelog](../CHANGELOG.md)): the PowerShell interpreter probe, CRLF-tolerant skill preflight comparison and `git archive` line-ending conversion in the public snapshot export. This is one developer machine with one Python version — it is not the opt-in hosted Windows workflow, not dual-Python matrix evidence, not host acceptance and not CI evidence.
+
 Dependency audit (2026-12-18, online, local): `pip-audit 2.9.0` against the regenerated `runtime-3.11/3.12.txt` and `ci-3.11/3.12.txt` reports no known vulnerabilities. The `CI_AUDIT` workflow step remains opt-in and has not run for this revision.
 
 These results prove internal consistency only. They do not verify live market data, source accuracy, independent review or host behaviour.
@@ -34,7 +36,7 @@ These results prove internal consistency only. They do not verify live market da
 | Market-data and dependency rights review | outstanding | [licensing review](licensing-review.md) |
 | Privacy notice | draft only | [privacy draft](privacy-draft.md) |
 | Real-equity benchmark data and independent source review | outstanding | [release candidate](release-candidate.md) |
-| Linux and Windows qualification | opt-in workflows only, not observed | [GitHub Actions checks](github-actions.md) |
+| Linux and Windows qualification | opt-in workflows not observed; one local Windows developer run only (see above) | [GitHub Actions checks](github-actions.md) |
 | External private beta | not launched | [private beta](private-beta.md) |
 
 Owner-reported informal testing so far: GitHub Copilot desktop, with little ChatGPT desktop exercise. Informal use is not recorded acceptance evidence and does not change the table above.

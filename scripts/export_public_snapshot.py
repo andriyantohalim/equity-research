@@ -30,7 +30,10 @@ def _identity(root):
 
 
 def _extract(root, revision, destination):
-    archive = subprocess.run(["git", "-C", str(root), "archive", "--format=tar", revision], capture_output=True)
+    # core.autocrlf would make git archive hand back CRLF copies on Windows, so the
+    # snapshot bytes and their recorded digests would differ from the stored blobs.
+    archive = subprocess.run(["git", "-C", str(root), "-c", "core.autocrlf=false", "archive", "--format=tar", revision],
+                             capture_output=True)
     if archive.returncode != 0:
         raise ValueError("git archive failed")
     count = 0

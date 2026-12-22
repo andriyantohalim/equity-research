@@ -175,6 +175,8 @@ Both installers look for a supported Python 3.11 or 3.12 interpreter on `PATH` a
 
 The uninstallers delete only a virtual environment carrying the installer marker (`--force` overrides that guard) plus generated Python caches, so the checkout is clean for a fresh installation. `--purge-output` also deletes generated research output directories; git history, source files and snapshots are never modified. Neither script registers the plugin in a host, modifies an existing Python installation or changes publication policy; the only host-level change is the optional Python 3.12 install you approve.
 
+Windows note (observed 2026-12-22 on Windows 11, Windows PowerShell 5.1, Python 3.12.7): `scripts\install.ps1 -Profile dev` located the interpreter through the `py` launcher, created `.venv`, installed the pinned constraints and passed `doctor --require dev`. Windows PowerShell 5.1 drops embedded double quotes when it builds a native command line, so the installer keeps its Python probes quote-free; do not add quoted `-c` snippets to that probe. A CRLF checkout is not supported by the exact-content checks: `.gitattributes` pins LF, so re-checkout an older clone before running `scripts\validate.py` (see [local regression](local-regression.md)).
+
 ## Troubleshooting and maintenance
 
 | Symptom | Action |

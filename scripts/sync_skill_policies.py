@@ -12,6 +12,12 @@ ENTRY = {
 }
 DEFAULT = "Load and apply `equity-regulatory-guardrails` before execution and review the complete output."
 
+def member_text(data):
+    # Committed blobs are LF-only, but a Windows checkout with core.autocrlf=true
+    # (or a CRLF archive member) delivers identical content with CRLF; the
+    # structural comparison below must not depend on the local line endings.
+    return data.decode().replace("\r\n", "\n")
+
 def expected(template, name):
     if template.count("{{ENTRYPOINT}}") != 1 or not template.startswith(START) or not template.rstrip().endswith(END):
         raise ValueError("Invalid canonical preflight")
@@ -22,10 +28,10 @@ def check_members(files):
     for key in required:
         if key not in files:
             raise ValueError("Missing policy member: " + key)
-    template = files[required[0]].decode()
+    template = member_text(files[required[0]])
     skills = [k for k in files if re.fullmatch(r"skills/[^/]+/SKILL\.md", k)]
     for k in skills:
-        body = files[k].decode()
+        body = member_text(files[k])
         block = expected(template, k.split("/")[1])
         parts = body.split("\n---\n", 1)
         if not body.startswith("---\n") or len(parts)!=2 or body.count(START)!=1 or body.count(END)!=1 or not parts[1].lstrip().startswith(block+"\n"):
