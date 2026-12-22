@@ -168,6 +168,14 @@ class InstallScriptContractTests(unittest.TestCase):
             self.assertIn("https://www.python.org/downloads/", body)
             self.assertIn("3.11 or 3.12", body)
 
+    def test_python_probe_is_safe_for_windows_powershell(self):
+        # Windows PowerShell 5.1 drops embedded double quotes when it builds a
+        # native command line, which made every interpreter probe fail and the
+        # installer claim that Python 3.11/3.12 was missing.
+        body = (SCRIPTS / "install.ps1").read_text(encoding="utf-8")
+        self.assertIn("import sys; print('.'.join(map(str, sys.version_info[:2])))", body)
+        self.assertNotIn('print("%d.%d"', body)
+
     def test_help_documents_interpreter_installation(self):
         bash = usable_bash()
         shell = (SCRIPTS / "install.sh").read_text(encoding="utf-8")

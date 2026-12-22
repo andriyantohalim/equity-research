@@ -1,0 +1,7 @@
+# The package, scripts and validators compare exact LF content. A Windows
+# checkout with core.autocrlf=true would otherwise deliver CRLF and break
+# structural checks such as the skill preflight comparison.
+* text=auto eol=lf
+
+# Binary assets are never converted or diffed as text.
+*.png binary
