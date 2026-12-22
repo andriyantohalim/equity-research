@@ -6,7 +6,7 @@
 - `scripts/sync_skill_policies.py`: member text is compared with CRLF normalised to LF, so `scripts/validate.py` and the repository skill-policy tests accept a Windows checkout instead of reporting a modified skill preflight.
 - `scripts/export_public_snapshot.py`: `git archive` runs with `core.autocrlf=false`, so exported snapshot bytes and their recorded digests match the stored LF blobs on Windows.
 - Added `.gitattributes` (`* text=auto eol=lf`, `*.png binary`) so Windows clones keep LF content; documented the Windows install, validation and local-regression commands and the observed Windows run.
-- Observed on that Windows host: `scripts/local_regression.py` passed 34 of its 36 checks; `plugin_tests` hit the 1200 s check budget under the coverage tracer (1019 s uncovered) and `coverage_gate` then failed closed on the incomplete coverage data. The canonical manifest budget was deliberately left unchanged and the measurement is recorded in `docs/local-regression.md`.
+- Observed on that Windows host: `scripts/local_regression.py` passed 34 of its 36 checks; `plugin_tests` hit the 1200 s check budget under the coverage tracer (the suite itself completes without coverage in 572 s on the LF checkout, 1019 s on a CRLF checkout) and `coverage_gate` then failed closed on the incomplete coverage data. The canonical manifest budget was deliberately left unchanged and the measurement is recorded in `docs/local-regression.md`.
 - No change to the publication gate, policy engine, ratings or evidence scope. A local Windows developer run is not CI evidence, host acceptance or regulatory approval.
 
 ## 0.99.19 — inline chat visualization
